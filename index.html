@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="da" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lys-planlægningsark for dans — SAG-Show 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       IMPECCABLE OKLCH COLOR SYSTEM — "Ink and Paper do the work. Accent is jewelry."
+       ========================================================================= */
+    :root {
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Default: Stage Ink (Dark Mode) */
+      --bg: oklch(14.5% 0.005 65);
+      --surface: oklch(18.5% 0.006 65);
+      --surface-hover: oklch(21.5% 0.007 65);
+      --hairline: oklch(28% 0.008 65);
+      --hairline-strong: oklch(38% 0.01 65);
+
+      --text: oklch(94% 0.008 80);
+      --text-muted: oklch(68% 0.01 75);
+      --text-faint: oklch(52% 0.01 72);
+
+      --accent: oklch(79% 0.14 78);
+      --accent-hover: oklch(83% 0.14 78);
+      --accent-ink: oklch(14.5% 0.005 65);
+      --accent-tint: oklch(79% 0.14 78 / 0.10);
+
+      --success: oklch(72% 0.13 155);
+      --success-tint: oklch(72% 0.13 155 / 0.10);
+
+      --error: oklch(68% 0.16 25);
+      --error-tint: oklch(68% 0.16 25 / 0.10);
+    }
+
+    [data-theme="light"] {
+      /* Editorial Paper (Light Mode) */
+      --bg: oklch(97.5% 0.006 85);
+      --surface: oklch(99.5% 0.002 85);
+      --surface-hover: oklch(95% 0.006 85);
+      --hairline: oklch(87% 0.008 80);
+      --hairline-strong: oklch(74% 0.01 75);
+
+      --text: oklch(18% 0.008 65);
+      --text-muted: oklch(46% 0.01 70);
+      --text-faint: oklch(60% 0.01 70);
+
+      --accent: oklch(54% 0.14 55);
+      --accent-hover: oklch(48% 0.14 55);
+      --accent-ink: oklch(99.5% 0.002 85);
+      --accent-tint: oklch(54% 0.14 55 / 0.08);
+
+      --success: oklch(46% 0.13 155);
+      --success-tint: oklch(46% 0.13 155 / 0.08);
+
+      --error: oklch(50% 0.17 25);
+      --error-tint: oklch(50% 0.17 25 / 0.08);
+    }
+
+    /* =========================================================================
+       BASE & ACCESSIBILITY FOUNDATIONS
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       FIXED MINIMAL HEADER & 2PX EDGE-TO-EDGE PROGRESS HAIRLINE
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-counter {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .theme-toggle:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--hairline-strong);
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background-color: transparent;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    /* =========================================================================
+       CENTERED SINGLE-STEP EDITORIAL STAGE (ZERO NESTED CARDS)
+       ========================================================================= */
+    .stage-viewport {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 24px 64px;
+    }
+
+    .stage-column {
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+    }
+
+    .step-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .step-pane {
+      position: relative;
+      width: 100%;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .step-pane.is-animating {
+      will-change: transform, opacity;
+    }
+
+    .step-pane.transition-exit {
+      transition: transform 130ms cubic-bezier(0.4, 0, 1, 1), opacity 130ms cubic-bezier(0.4, 0, 1, 1);
+      pointer-events: none;
+    }
+
+    .step-pane.transition-enter {
+      transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .step-pane.transition-exit,
+      .step-pane.transition-enter {
+        transition: none !important;
+        transform: none !important;
+      }
+      .progress-fill, html, body, .site-header {
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner { padding: 0 16px; }
+      .stage-viewport {
+        justify-content: flex-start;
+        padding: 80px 16px 48px;
+      }
+    }
+
+    /* =========================================================================
+       EDITORIAL TYPOGRAPHY & INLINE 1.25PX MONOCHROME MOTIF
+       ========================================================================= */
+    .kicker-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+
+    .kicker-motif {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .kicker-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .step-heading {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 16px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .step-lead {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .prose-block {
+      max-width: 58ch;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      margin: 0 0 18px;
+    }
+
+    .prose-muted {
+      max-width: 58ch;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+    }
+
+    .hairline-note {
+      border-left: 2px solid var(--accent);
+      padding: 4px 0 4px 16px;
+      margin: 22px 0 24px;
+      max-width: 58ch;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* =========================================================================
+       ARCHITECTURAL PROCESS LIST (STEP 2)
+       ========================================================================= */
+    .process-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .process-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .process-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .process-desc {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    /* =========================================================================
+       FORM FIELDS (PERMANENT VISIBLE LABELS, 16PX INPUTS)
+       ========================================================================= */
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .req-mark {
+      color: var(--accent);
+      margin-left: 3px;
+    }
+
+    .opt-mark {
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      color: var(--text-faint);
+    }
+
+    .input:hover, .textarea:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    .input:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-tint);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    /* =========================================================================
+       SELECTABLE CHOICE ROWS & BRANCH CARDS
+       ========================================================================= */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .choice-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--hairline-strong);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .choice-indicator {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--hairline-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent-ink);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .choice-btn.selected .choice-indicator,
+    .branch-btn.selected .choice-indicator {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .choice-indicator svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    .choice-btn.selected .choice-indicator svg,
+    .branch-btn.selected .choice-indicator svg {
+      opacity: 1;
+    }
+
+    .branch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .branch-btn {
+      width: 100%;
+      min-height: 60px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .branch-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--hairline-strong);
+    }
+
+    .branch-btn.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .branch-btn .choice-indicator {
+      border-radius: 50%;
+    }
+
+    .branch-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 2px;
+    }
+
+    .branch-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .other-wrap {
+      display: none;
+      margin-bottom: 18px;
+    }
+    .other-wrap.open {
+      display: block;
+    }
+
+    /* =========================================================================
+       MUSIC CUES DYNAMIC LIST (STEP 8)
+       ========================================================================= */
+    .cue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cue-row {
+      display: grid;
+      grid-template-columns: 170px 1fr 44px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cue-row .input-mono {
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .cue-row {
+        grid-template-columns: 1fr 44px;
+      }
+      .cue-row .cue-desc { grid-column: 1 / 2; }
+      .cue-row .cue-remove { grid-row: 1 / 3; grid-column: 2 / 3; height: 100%; }
+    }
+
+    .icon-btn {
+      min-height: 44px;
+      width: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-tint);
+    }
+
+    .add-row-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .add-row-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--hairline-strong);
+    }
+
+    /* =========================================================================
+       MEDIA DROPZONE & PREVIEWS (STEP 9)
+       ========================================================================= */
+    .dropzone {
+      width: 100%;
+      padding: 24px 20px;
+      border: 1px dashed var(--hairline-strong);
+      border-radius: 10px;
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+    .dropzone-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .dropzone-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .media-item {
+      position: relative;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .media-preview {
+      width: 100%;
+      height: 104px;
+      object-fit: cover;
+      display: block;
+      background-color: #000;
+    }
+
+    .media-meta {
+      padding: 8px 10px;
+    }
+
+    .media-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-size {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .media-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .media-remove:hover {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* =========================================================================
+       ARCHITECTURAL 3x3 STAGE GRID (STEP 11)
+       ========================================================================= */
+    .stage-diagram {
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 14px;
+      background-color: var(--surface);
+      margin-bottom: 22px;
+    }
+
+    .stage-edge-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stage-cell {
+      min-height: 52px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .stage-cell:hover {
+      border-color: var(--hairline-strong);
+      color: var(--text);
+    }
+
+    .stage-cell.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .stage-cell-check {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      display: none;
+    }
+    .stage-cell.selected .stage-cell-check {
+      display: inline-block;
+    }
+
+    .stage-audience-line {
+      border-top: 1px dashed var(--hairline-strong);
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+
+    /* =========================================================================
+       WORD COUNTER & CONSTRUCTIVE INLINE ERRORS
+       ========================================================================= */
+    .word-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .word-status.valid {
+      color: var(--success);
+    }
+
+    .word-status.invalid {
+      color: var(--error);
+    }
+
+    .error-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--error);
+      background-color: var(--error-tint);
+      color: var(--error);
+      font-size: 14px;
+      line-height: 1.45;
+      margin-top: 16px;
+    }
+    .error-banner.visible {
+      display: flex;
+    }
+
+    /* =========================================================================
+       SUMMARY / RECEIPT (STEP 17)
+       ========================================================================= */
+    .summary-list {
+      border-top: 1px solid var(--hairline);
+      margin: 20px 0 24px;
+    }
+
+    .summary-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .summary-key {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-val {
+      font-size: 15px;
+      color: var(--text);
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    /* =========================================================================
+       ANCHORED BOTTOM ACTION BAR & BUTTONS
+       ========================================================================= */
+    .action-bar {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .action-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    @media (max-width: 540px) {
+      .kbd-hint { display: none; }
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+      transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--hairline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--hairline-strong);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Minimal Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>SAG-Show 2027 · Lysplan</span>
+      </div>
+      <div class="header-controls">
+        <span id="stepCounter" class="step-counter" aria-live="polite">01 / 17</span>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Skift mellem mørkt og lyst tema" title="Skift tema">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Single-Step Editorial Stage -->
+  <main class="stage-viewport">
+    <div class="stage-column">
+      <div id="stepContainer" class="step-container"></div>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // GOOGLE SHEETS WEBHOOK KONFIGURATION
+    // Indsæt din Google Apps Script Web App URL herunder for at sende svar og
+    // filer (op til 4 MB) direkte til dit Google Sheet — uanset hvor på nettet
+    // denne HTML-fil ligger (GitHub Pages, lokalt eller eget domæne).
+    // =========================================================================
+    const WEBHOOK_URL = "";
+    const MAX_BASE64_BYTES = 4 * 1024 * 1024; // 4 MB grænse for direkte base64-upload
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const CHECK_ICON = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 L4.8 9.2 L10 3"/></svg>`;
+      const ALERT_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+      const SMALL_CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      // Bespoke 1.25px monochrome line-art motifs (28px, inline beside kicker)
+      const MOTIFS = {
+        beam: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="6" r="2.5"/><path d="M12 8.5 L5 23 M16 8.5 L23 23 M3 23 H25"/></svg>`,
+        steps: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="22" cy="14" r="2"/><path d="M8 14 H12 M16 14 H20"/></svg>`,
+        note: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20V8l10-2v12"/><circle cx="8.5" cy="20" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/></svg>`,
+        mood: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="14" cy="14" r="9"/><circle cx="14" cy="14" r="4"/></svg>`,
+        compass: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="9"/><polygon points="14,8 16.5,14 14,20 11.5,14"/></svg>`,
+        wave: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M3 15 Q8 6 14 14 T25 13"/></svg>`,
+        tempo: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M6 20 V11 M11 20 V7 M16 20 V13 M21 20 V9"/></svg>`,
+        media: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="20" height="16" rx="2.5"/><polygon points="12,11 18,14 12,17"/></svg>`,
+        stage: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="20" height="16" rx="2"/><path d="M10.7 6 V22 M17.3 6 V22 M4 11.3 H24 M4 16.7 H24"/></svg>`,
+        prop: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="14,4 23,12 14,24 5,12"/><path d="M5 12 H23"/></svg>`,
+        wish: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4 L16 12 L24 14 L16 16 L14 24 L12 16 L4 14 L12 12 Z"/></svg>`,
+        send: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 5 L12 16 M23 5 L16 23 L12 16 L5 12 Z"/></svg>`,
+        done: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M9.5 14.5 L12.5 17.5 L18.5 11"/></svg>`
+      };
+
+      // =======================================================================
+      // FORM STATE (18 STEPS: 1–17 + 18 RECEIPT)
+      // =======================================================================
+      const state = {
+        step: 1,
+        danceName: '',
+        choreographers: '',
+        dancerCount: '',
+        moods: new Set(),
+        moodOther: '',
+        moodDetails: '',
+        hasSetting: null,
+        settingDesc: '',
+        moodboardLink: '',
+        movements: new Set(),
+        movementOther: '',
+        cues: [{ time: '', desc: '' }],
+        references: '',
+        hasFocus: null,
+        stageZones: new Set(),
+        stageUsage: new Set(),
+        soloDetails: '',
+        hasProps: null,
+        props: new Set(),
+        propsOther: '',
+        propsDetails: '',
+        hasSpecificWish: null,
+        specificWish: '',
+        wishReason: '',
+        wishEffect: '',
+        mediaLink: '',
+        files: [],
+        otherNotes: ''
+      };
+
+      const stepContainer = document.getElementById('stepContainer');
+      const stepCounter = document.getElementById('stepCounter');
+      const progressFill = document.getElementById('progressFill');
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let activePane = null;
+      let isTransitioning = false;
+
+      // =======================================================================
+      // CONDITIONAL PATH LOGIC (1–18)
+      // =======================================================================
+      function getActivePath() {
+        const path = [1, 2, 3, 4, 5];
+        if (state.hasSetting !== 'Nej') path.push(6);
+        path.push(7, 8, 9, 10);
+        if (state.hasFocus !== 'Nej') path.push(11);
+        path.push(12);
+        if (state.hasProps !== 'Nej') path.push(13);
+        path.push(14);
+        if (state.hasSpecificWish !== 'Nej') path.push(15);
+        path.push(16, 17, 18);
+        return path;
+      }
+
+      function getNextStep(current) {
+        if (current === 5 && state.hasSetting === 'Nej') return 7;
+        if (current === 10 && state.hasFocus === 'Nej') return 12;
+        if (current === 12 && state.hasProps === 'Nej') return 14;
+        if (current === 14 && state.hasSpecificWish === 'Nej') return 16;
+        return Math.min(18, current + 1);
+      }
+
+      function getPrevStep(current) {
+        if (current === 7 && state.hasSetting === 'Nej') return 5;
+        if (current === 12 && state.hasFocus === 'Nej') return 10;
+        if (current === 14 && state.hasProps === 'Nej') return 12;
+        if (current === 16 && state.hasSpecificWish === 'Nej') return 14;
+        return Math.max(1, current - 1);
+      }
+
+      // =======================================================================
+      // UTILITIES
+      // =======================================================================
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function countWords(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) return 0;
+        return trimmed.split(/\s+/).filter(w => /[a-zA-ZæøåÆØÅ0-9]/.test(w)).length;
+      }
+
+      function formatSizeMB(bytes) {
+        const mb = bytes / (1024 * 1024);
+        if (mb < 0.1) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+        return `${mb.toFixed(1)} MB`;
+      }
+
+      function renderChoiceGrid(options, selectedSet, groupName, includeOther = true) {
+        let html = `<div class="choice-grid">`;
+        options.forEach(opt => {
+          const isSel = selectedSet.has(opt);
+          html += `
+            <button type="button" class="choice-btn ${isSel ? 'selected' : ''}" data-choice-group="${groupName}" data-val="${esc(opt)}" aria-pressed="${isSel}">
+              <span>${esc(opt)}</span>
+              <span class="choice-indicator">${CHECK_ICON}</span>
+            </button>
+          `;
+        });
+        if (includeOther) {
+          const isOther = selectedSet.has('Andet');
+          html += `
+            <button type="button" class="choice-btn ${isOther ? 'selected' : ''}" data-choice-group="${groupName}" data-val="Andet" aria-pressed="${isOther}">
+              <span>Andet</span>
+              <span class="choice-indicator">${CHECK_ICON}</span>
+            </button>
+          `;
+        }
+        html += `</div>`;
+        return html;
+      }
+
+      function renderWordStatus(pane, role, text, showError = false) {
+        if (!pane) return 0;
+        const el = pane.querySelector(`[data-word-status="${role}"]`);
+        if (!el) return 0;
+        const count = countWords(text);
+        if (count >= 7) {
+          el.className = 'word-status valid';
+          el.innerHTML = `${SMALL_CHECK}<span>${count} ord · opfyldt</span>`;
+        } else {
+          const remaining = 7 - count;
+          el.className = (count > 0 || showError) ? 'word-status invalid' : 'word-status';
+          el.textContent = `${count} / 7 ord — skriv ${remaining} ord mere`;
+        }
+        return count;
+      }
+
+      function showError(pane, message) {
+        const banner = pane.querySelector('[data-role="error"]');
+        if (!banner) return;
+        const textEl = banner.querySelector('[data-role="error-text"]');
+        if (textEl && message) textEl.textContent = message;
+        banner.classList.add('visible');
+      }
+
+      function clearError(pane) {
+        const banner = pane.querySelector('[data-role="error"]');
+        if (banner) banner.classList.remove('visible');
+      }
+
+      // =======================================================================
+      // STEP TEMPLATES (1 TO 18)
+      // =======================================================================
+      function getStepHtml(step) {
+        switch (step) {
+          case 1:
+            return `
+              <div class="kicker-row">${MOTIFS.beam}<span class="kicker-label">SAG-Show 2027 · Lysgruppen</span></div>
+              <h1 class="step-heading" tabindex="-1">Fortæl os om jeres intentioner</h1>
+              <p class="prose-block">Dette skema hjælper lysgruppen med at forstå jeres koreografi, stemning og fortælling, så vi kan løfte nummeret på scenen sammen med jer.</p>
+              <div class="hairline-note">
+                At bestille bestemte lamper, farver eller effekter hjælper os sjældent særlig meget. Når I i stedet beskriver, hvad publikum skal mærke og opleve, kan vi arbejde som en kreativ medspiller og skabe et sammenhængende lysdesign på tværs af hele showet.
+              </div>
+              <p class="prose-muted">Har I alligevel et helt konkret ønske til lyset, er der et særskilt trin til det til allersidst i skemaet.</p>
+              <div class="action-bar">
+                <div class="action-right">
+                  <span class="kbd-hint">Enter ↵</span>
+                  <button type="button" class="btn btn-primary" data-action="next">Se processen</button>
+                </div>
+              </div>
+            `;
+
+          case 2:
+            return `
+              <div class="kicker-row">${MOTIFS.steps}<span class="kicker-label">Forløbet</span></div>
+              <h1 class="step-heading" tabindex="-1">Sådan foregår resten af processen</h1>
+              <ol class="process-list">
+                <li class="process-item">
+                  <span class="process-num">01</span>
+                  <div>
+                    <h2 class="process-title">Spørgeskema (nu)</h2>
+                    <p class="process-desc">Udfyld senest [INDSÆT DEADLINE]. Det er helt okay, hvis ikke alt er låst endnu.</p>
+                  </div>
+                </li>
+                <li class="process-item">
+                  <span class="process-num">02</span>
+                  <div>
+                    <h2 class="process-title">Design og forprogrammering</h2>
+                    <p class="process-desc">Lysgruppen oversætter jeres intentioner til lysdesign og forprogrammerer showet.</p>
+                  </div>
+                </li>
+                <li class="process-item">
+                  <span class="process-num">03</span>
+                  <div>
+                    <h2 class="process-title">Sceneprøve</h2>
+                    <p class="process-desc">I prøver dansen på scenen. Lyset er ikke nødvendigvis helt færdigt til selve prøven, da det afhænger af hvordan demoer og tidsplanen forløber.</p>
+                  </div>
+                </li>
+                <li class="process-item">
+                  <span class="process-num">04</span>
+                  <div>
+                    <h2 class="process-title">Tilpasning og feedback</h2>
+                    <p class="process-desc">Efter prøven taler vi kort om, hvorvidt udtrykket rammer jeres intention, og justerer det, der giver mening.</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <span class="kbd-hint">Enter ↵</span>
+                  <button type="button" class="btn btn-primary" data-action="next">Start planlægning</button>
+                </div>
+              </div>
+            `;
+
+          case 3:
+            return `
+              <div class="kicker-row">${MOTIFS.note}<span class="kicker-label">Grundoplysninger</span></div>
+              <h1 class="step-heading" tabindex="-1">Om jer og dansen</h1>
+              <p class="step-lead">Start med navn på nummeret og hvem der står bag koreografien.</p>
+              <div class="field">
+                <label class="field-label" for="f-danceName">Navn på dans eller sang<span class="req-mark">*</span></label>
+                <input id="f-danceName" data-field="danceName" class="input" type="text" placeholder="Fx sangtitel eller arbejdstitel" value="${esc(state.danceName)}" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-choreographers">Navn på koreografer<span class="req-mark">*</span></label>
+                <input id="f-choreographers" data-field="choreographers" class="input" type="text" placeholder="Fx Anna, Sofie og Emil" value="${esc(state.choreographers)}" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-dancerCount">Ca. antal dansere på scenen<span class="opt-mark">(valgfrit)</span></label>
+                <input id="f-dancerCount" data-field="dancerCount" class="input" type="text" inputmode="numeric" placeholder="Fx 12" value="${esc(state.dancerCount)}" />
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <span class="kbd-hint">Enter ↵</span>
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 4:
+            return `
+              <div class="kicker-row">${MOTIFS.mood}<span class="kicker-label">Stemning</span></div>
+              <h1 class="step-heading" tabindex="-1">Hvilken stemning skal publikum sidde med</h1>
+              <p class="step-lead">Vælg gerne flere, hvis udtrykket skifter undervejs i nummeret.</p>
+              ${renderChoiceGrid([
+                'Storslået / episk',
+                'Intim / sårbar',
+                'Melankolsk / trist',
+                'Energisk / festlig',
+                'Aggressiv / intens',
+                'Mystisk / mørk',
+                'Legende / humoristisk',
+                'Romantisk / varm'
+              ], state.moods, 'moods', true)}
+              <div data-other-wrap="moods" class="other-wrap ${state.moods.has('Andet') ? 'open' : ''}">
+                <label class="field-label" for="f-moodOther">Beskriv jeres egen stemning</label>
+                <input id="f-moodOther" data-field="moodOther" class="input" type="text" placeholder="Skriv med egne ord" value="${esc(state.moodOther)}" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-moodDetails">Uddyb gerne stemningen med et par ord<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-moodDetails" data-field="moodDetails" class="textarea" placeholder="Fx starter meget sårbart, men ender i ren vrede">${esc(state.moodDetails)}</textarea>
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 5:
+            return `
+              <div class="kicker-row">${MOTIFS.compass}<span class="kicker-label">Fortælling</span></div>
+              <h1 class="step-heading" tabindex="-1">Har dansen et konkret miljø, et sted eller en fortælling</h1>
+              <p class="step-lead">Hvis der er en konkret verden eller historie i dansen, uddyber I den på næste trin.</p>
+              <div class="branch-list">
+                <button type="button" class="branch-btn ${state.hasSetting === 'Ja' ? 'selected' : ''}" data-branch="hasSetting" data-val="Ja">
+                  <div>
+                    <p class="branch-title">Ja, vi har et miljø eller en fortælling</p>
+                    <p class="branch-sub">Gå videre til kort beskrivelse og eventuelt moodboard.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+                <button type="button" class="branch-btn ${state.hasSetting === 'Nej' ? 'selected' : ''}" data-branch="hasSetting" data-val="Nej">
+                  <div>
+                    <p class="branch-title">Nej, det er ren abstrakt stemning</p>
+                    <p class="branch-sub">Spring videre til bevægelser og energi.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 6:
+            return `
+              <div class="kicker-row">${MOTIFS.compass}<span class="kicker-label">Miljø og moodboard</span></div>
+              <h1 class="step-heading" tabindex="-1">Beskriv miljøet eller fortællingen</h1>
+              <p class="step-lead">Fortæl kort om stedet eller historien, så vi kan understøtte stemningen visuelt.</p>
+              <div class="field">
+                <label class="field-label" for="f-settingDesc">Hvor foregår dansen, eller hvad handler den om</label>
+                <textarea id="f-settingDesc" data-field="settingDesc" class="textarea" placeholder="Fx en fest der går over gevind, en øde gade om natten, eller indre uro">${esc(state.settingDesc)}</textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-moodboardLink">Link til moodboard eller billeder<span class="opt-mark">(valgfrit)</span></label>
+                <input id="f-moodboardLink" data-field="moodboardLink" class="input" type="url" placeholder="https://..." value="${esc(state.moodboardLink)}" />
+              </div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 7:
+            return `
+              <div class="kicker-row">${MOTIFS.wave}<span class="kicker-label">Koreografi</span></div>
+              <h1 class="step-heading" tabindex="-1">Hvordan opleves bevægelserne og energien</h1>
+              <p class="step-lead">Vælg alt, der passer på det fysiske udtryk i dansen.</p>
+              ${renderChoiceGrid([
+                'Bløde og flydende',
+                'Skarpe og præcise',
+                'Hurtige og eksplosive',
+                'Langsomme og tunge',
+                'Kaotiske / vilde',
+                'Store kontraster (skifter meget undervejs)'
+              ], state.movements, 'movements', true)}
+              <div data-other-wrap="movements" class="other-wrap ${state.movements.has('Andet') ? 'open' : ''}">
+                <label class="field-label" for="f-movementOther">Beskriv bevægelserne med egne ord</label>
+                <input id="f-movementOther" data-field="movementOther" class="input" type="text" placeholder="Fx rykvise eller meget synkrone" value="${esc(state.movementOther)}" />
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 8:
+            return `
+              <div class="kicker-row">${MOTIFS.tempo}<span class="kicker-label">Musik og timing</span></div>
+              <h1 class="step-heading" tabindex="-1">Markeringer og vendepunkter i musikken</h1>
+              <p class="step-lead">Tilføj gerne tidskoder eller dele af sangen, hvor dansen følger musikken helt tæt. Dette trin er valgfrit.</p>
+              <div data-role="cueList" class="cue-list"></div>
+              <button type="button" class="add-row-btn" data-action="add-cue">+ Tilføj markering</button>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 9:
+            return `
+              <div class="kicker-row">${MOTIFS.media}<span class="kicker-label">Referencer</span></div>
+              <h1 class="step-heading" tabindex="-1">Referencer til energi eller æstetik</h1>
+              <p class="step-lead">Del gerne links til musikvideoer, musicals eller filmscener, der fanger den stemning I går efter. Dette trin er valgfrit.</p>
+              <div class="field">
+                <label class="field-label" for="f-references">Links til referencer<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-references" data-field="references" class="textarea" placeholder="Indsæt gerne ét link pr. linje">${esc(state.references)}</textarea>
+              </div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 10:
+            return `
+              <div class="kicker-row">${MOTIFS.stage}<span class="kicker-label">Scenefokus</span></div>
+              <h1 class="step-heading" tabindex="-1">Er der bestemte soloer eller positioner, publikum skal fokusere på</h1>
+              <p class="step-lead">Det er helt okay, hvis placeringerne ikke er fastlagt endnu. Vi finjusterer altid på scenen.</p>
+              <div class="branch-list">
+                <button type="button" class="branch-btn ${state.hasFocus === 'Ja' ? 'selected' : ''}" data-branch="hasFocus" data-val="Ja">
+                  <div>
+                    <p class="branch-title">Ja, vi vil gerne markere steder på scenen</p>
+                    <p class="branch-sub">Åbner det interaktive scenekort på næste trin.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+                <button type="button" class="branch-btn ${state.hasFocus === 'Nej' ? 'selected' : ''}" data-branch="hasFocus" data-val="Nej">
+                  <div>
+                    <p class="branch-title">Nej, eller ikke fastlagt endnu</p>
+                    <p class="branch-sub">Spring videre til rekvisitter og kostumer.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 11: {
+            const zones = [
+              'Bag venstre', 'Bag midt', 'Bag højre',
+              'Midt venstre', 'Centrum', 'Midt højre',
+              'Foran venstre', 'Foran midt', 'Foran højre'
+            ];
+            const cellsHtml = zones.map(z => {
+              const isSel = state.stageZones.has(z);
+              return `
+                <button type="button" class="stage-cell ${isSel ? 'selected' : ''}" data-zone="${z}" aria-pressed="${isSel}">
+                  <span>${z}</span>
+                  <span class="stage-cell-check">${SMALL_CHECK}</span>
+                </button>
+              `;
+            }).join('');
+
+            return `
+              <div class="kicker-row">${MOTIFS.stage}<span class="kicker-label">Scenekort</span></div>
+              <h1 class="step-heading" tabindex="-1">Hvor på scenen sker det vigtige</h1>
+              <p class="step-lead">Klik på de felter på scenen, hvor danserne opholder sig mest, eller hvor der er soloer.</p>
+              <div class="stage-diagram">
+                <div class="stage-edge-label">BAGSCENE</div>
+                <div class="stage-grid">${cellsHtml}</div>
+                <div class="stage-audience-line">
+                  <div class="stage-edge-label">PUBLIKUM / FORKANT</div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">Generel brug af scenen<span class="opt-mark">(valgfrit)</span></span>
+                ${renderChoiceGrid([
+                  'Langt fremme',
+                  'Midt på scenen',
+                  'På bagscenen',
+                  'Spredt over hele gulvet',
+                  'Tæt formation'
+                ], state.stageUsage, 'stageUsage', false)}
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-soloDetails">Beskriv kort soloer, positioner og hvornår i sangen de sker</label>
+                <textarea id="f-soloDetails" data-field="soloDetails" class="textarea" placeholder="Fx solo i Foran midt i introen fra 00:00 til 00:25">${esc(state.soloDetails)}</textarea>
+              </div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+          }
+
+          case 12:
+            return `
+              <div class="kicker-row">${MOTIFS.prop}<span class="kicker-label">Praktisk</span></div>
+              <h1 class="step-heading" tabindex="-1">Bruger I rekvisitter eller særlige kostumer</h1>
+              <p class="step-lead">Materialer, farver og genstande på scenen påvirker, hvordan lyset rammer danserne.</p>
+              <div class="branch-list">
+                <button type="button" class="branch-btn ${state.hasProps === 'Ja' ? 'selected' : ''}" data-branch="hasProps" data-val="Ja">
+                  <div>
+                    <p class="branch-title">Ja, der er ting lysgruppen bør kende til</p>
+                    <p class="branch-sub">Vælg materialer eller rekvisitter på næste trin.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+                <button type="button" class="branch-btn ${state.hasProps === 'Nej' ? 'selected' : ''}" data-branch="hasProps" data-val="Nej">
+                  <div>
+                    <p class="branch-title">Nej, intet særligt</p>
+                    <p class="branch-sub">Spring videre til næste trin.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 13:
+            return `
+              <div class="kicker-row">${MOTIFS.prop}<span class="kicker-label">Kostumer og rekvisitter</span></div>
+              <h1 class="step-heading" tabindex="-1">Hvad bør lysgruppen vide om kostumer og rekvisitter</h1>
+              <p class="step-lead">Vælg alt, der er relevant for jeres nummer.</p>
+              ${renderChoiceGrid([
+                'Meget mørkt / sort tøj',
+                'Meget lyst / hvidt tøj',
+                'Glimmer, spejle eller reflekterende materialer',
+                'Store rekvisitter (stole, borde, kulisser)',
+                'Håndholdte rekvisitter'
+              ], state.props, 'props', true)}
+              <div data-other-wrap="props" class="other-wrap ${state.props.has('Andet') ? 'open' : ''}">
+                <label class="field-label" for="f-propsOther">Andet om kostumer eller rekvisitter</label>
+                <input id="f-propsOther" data-field="propsOther" class="input" type="text" placeholder="Beskriv kort" value="${esc(state.propsOther)}" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-propsDetails">Uddyb kort, hvis der er noget særligt vi skal tage højde for<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-propsDetails" data-field="propsDetails" class="textarea" placeholder="Fx hvis en rekvisit først bæres ind midt i nummeret">${esc(state.propsDetails)}</textarea>
+              </div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 14:
+            return `
+              <div class="kicker-row">${MOTIFS.wish}<span class="kicker-label">Specifikke ønsker</span></div>
+              <h1 class="step-heading" tabindex="-1">Har I et mere specifikt ønske til lyset</h1>
+              <p class="step-lead">Vi anbefaler at lade lysgruppen oversætte jeres intentioner, men hvis en bestemt idé er vigtig for jeres koreografi, kan I tilføje den her med en kort begrundelse.</p>
+              <div class="branch-list">
+                <button type="button" class="branch-btn ${state.hasSpecificWish === 'Nej' ? 'selected' : ''}" data-branch="hasSpecificWish" data-val="Nej">
+                  <div>
+                    <p class="branch-title">Nej, vi stoler på lysgruppen</p>
+                    <p class="branch-sub">Gå videre til billeder, videoer og afslutning.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+                <button type="button" class="branch-btn ${state.hasSpecificWish === 'Ja' ? 'selected' : ''}" data-branch="hasSpecificWish" data-val="Ja">
+                  <div>
+                    <p class="branch-title">Ja, vi har et specifikt ønske</p>
+                    <p class="branch-sub">Kræver begrundelse og beskrivelse af effekten på næste trin.</p>
+                  </div>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 15:
+            return `
+              <div class="kicker-row">${MOTIFS.wish}<span class="kicker-label">Begrundet ønske</span></div>
+              <h1 class="step-heading" tabindex="-1">Beskriv jeres specifikke lysønske</h1>
+              <p class="step-lead">Udfyld alle tre felter, så vi forstår tanken bag ønsket. Både begrundelsen og effekten kræver mindst 7 ord.</p>
+              <div class="field">
+                <label class="field-label" for="f-specificWish">Hvad er ønsket<span class="req-mark">*</span></label>
+                <textarea id="f-specificWish" data-field="specificWish" class="textarea" style="min-height:76px;" placeholder="Fx et pludseligt mørklagt øjeblik midt i broen">${esc(state.specificWish)}</textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-wishReason">Begrundelse — hvorfor er dette vigtigt for nummeret<span class="req-mark">*</span></label>
+                <textarea id="f-wishReason" data-field="wishReason" class="textarea" placeholder="Forklar med mindst 7 ord, hvorfor netop dette er vigtigt for koreografien">${esc(state.wishReason)}</textarea>
+                <div data-word-status="reason" class="word-status" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-wishEffect">Hvad det skal gøre ved dansen og publikum<span class="req-mark">*</span></label>
+                <textarea id="f-wishEffect" data-field="wishEffect" class="textarea" placeholder="Beskriv med mindst 7 ord, hvad publikum skal mærke, og hvordan det påvirker dansen">${esc(state.wishEffect)}</textarea>
+                <div data-word-status="effect" class="word-status" aria-live="polite"></div>
+              </div>
+              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 16:
+            return `
+              <div class="kicker-row">${MOTIFS.media}<span class="kicker-label">Billeder og video</span></div>
+              <h1 class="step-heading" tabindex="-1">Billeder, skitser eller videoer</h1>
+              <p class="step-lead">Upload gerne billeder eller korte prøveklip. Filer under 4 MB sendes automatisk med til lysgruppens Google Drev. Til større videoer kan I indsætte et link nedenfor.</p>
+              <div class="field">
+                <span class="field-label">Upload filer<span class="opt-mark">(valgfrit)</span></span>
+                <button type="button" data-role="dropzone" class="dropzone">
+                  <p class="dropzone-title">Træk filer hertil, eller klik for at vælge</p>
+                  <p class="dropzone-sub">Billeder og korte videoer (op til 4 MB sendes direkte med).</p>
+                </button>
+                <input data-role="fileInput" type="file" accept="image/*,video/*" multiple style="display:none;" />
+                <div data-role="mediaGrid" class="media-grid"></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-mediaLink">Link til større filer (Google Drev, Dropbox eller YouTube)<span class="opt-mark">(valgfrit)</span></label>
+                <input id="f-mediaLink" data-field="mediaLink" class="input" type="url" placeholder="https://drive.google.com/..." value="${esc(state.mediaLink)}" />
+              </div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="next">Næste</button>
+                </div>
+              </div>
+            `;
+
+          case 17:
+            return `
+              <div class="kicker-row">${MOTIFS.send}<span class="kicker-label">Afslutning</span></div>
+              <h1 class="step-heading" tabindex="-1">Er der andet, vi bør vide</h1>
+              <div class="field">
+                <label class="field-label" for="f-otherNotes">Spørgsmål eller øvrige bemærkninger<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-otherNotes" data-field="otherNotes" class="textarea" placeholder="Skriv her, hvis der er andet lysgruppen bør være opmærksom på">${esc(state.otherNotes)}</textarea>
+              </div>
+              <p class="prose-muted">Har I spørgsmål undervejs, kan I altid skrive til Lyskoordi på Lectio.</p>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
+                <div class="action-right">
+                  <button type="button" class="btn btn-primary" data-action="submit">Send lysplan</button>
+                </div>
+              </div>
+            `;
+
+          case 18:
+            return buildReceiptHtml();
+        }
+        return '';
+      }
+
+      // =======================================================================
+      // SEQUENTIAL, ZERO-OVERLAP TRANSITION ENGINE (SINGLE PANE IN DOM)
+      // =======================================================================
+      function updateHeaderProgress(step) {
+        const path = getActivePath();
+        const index = path.indexOf(step);
+        const totalVisible = path.length - 1; // Exclude receipt from denominator
+
+        if (step === 18) {
+          stepCounter.textContent = 'Fuldført';
+          progressFill.style.transform = 'scaleX(1)';
+        } else {
+          stepCounter.textContent = `${pad2(index + 1)} / ${pad2(totalVisible)}`;
+          const ratio = Math.max(0, Math.min(1, (index + 1) / totalVisible));
+          progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      }
+
+      function mountFreshPane(step, startOffsetX = 0, startOpacity = 1) {
+        const pane = document.createElement('div');
+        pane.className = 'step-pane';
+        pane.innerHTML = getStepHtml(step);
+        if (startOffsetX !== 0 || startOpacity !== 1) {
+          pane.classList.add('is-animating');
+          pane.style.opacity = String(startOpacity);
+          pane.style.transform = `translate3d(${startOffsetX}px, 0, 0)`;
+        }
+        stepContainer.innerHTML = '';
+        stepContainer.appendChild(pane);
+        activePane = pane;
+        hydrateStep(pane, step);
+        return pane;
+      }
+
+      function waitTransition(el, timeoutMs) {
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            el.removeEventListener('transitionend', onEnd);
+            resolve();
+          };
+          const onEnd = (e) => {
+            if (e.target === el && (e.propertyName === 'opacity' || e.propertyName === 'transform')) {
+              finish();
+            }
+          };
+          const timer = setTimeout(finish, timeoutMs);
+          el.addEventListener('transitionend', onEnd);
+        });
+      }
+
+      async function renderStep(direction = 'next', immediate = false) {
+        const step = state.step;
+        updateHeaderProgress(step);
+
+        const reduceMotion = reducedMotionQuery.matches;
+        if (immediate || !activePane || reduceMotion) {
+          const pane = mountFreshPane(step, 0, 1);
+          if (!immediate) focusNewStep(pane, step);
+          isTransitioning = false;
+          return;
+        }
+
+        isTransitioning = true;
+
+        // 1. Sequential Exit (130ms, GPU-only translate3d + opacity)
+        const exitX = direction === 'prev' ? 16 : -16;
+        const exitingPane = activePane;
+        exitingPane.classList.add('is-animating', 'transition-exit');
+        void exitingPane.offsetWidth;
+        exitingPane.style.transform = `translate3d(${exitX}px, 0, 0)`;
+        exitingPane.style.opacity = '0';
+
+        await waitTransition(exitingPane, 150);
+
+        // 2. Swap DOM with single new pane placed at entry offset
+        const enterX = direction === 'prev' ? -16 : 16;
+        const enteringPane = mountFreshPane(step, enterX, 0);
+
+        // 3. Force layout & animate in (190ms)
+        void enteringPane.offsetWidth;
+        enteringPane.classList.add('transition-enter');
+        enteringPane.style.transform = 'translate3d(0, 0, 0)';
+        enteringPane.style.opacity = '1';
+
+        await waitTransition(enteringPane, 210);
+
+        enteringPane.classList.remove('is-animating', 'transition-enter');
+        enteringPane.style.transform = '';
+        enteringPane.style.opacity = '';
+        isTransitioning = false;
+        focusNewStep(enteringPane, step);
+      }
+
+      function focusNewStep(pane, step) {
+        if (!pane || !document.body.contains(pane)) return;
+        const firstInput = pane.querySelector('input[type="text"], input[type="url"], textarea');
+        if (firstInput && (step === 3 || step === 6 || step === 15)) {
+          firstInput.focus({ preventScroll: true });
+        } else {
+          const heading = pane.querySelector('.step-heading');
+          if (heading) heading.focus({ preventScroll: true });
+        }
+      }
+
+      function hydrateStep(pane, step) {
+        if (step === 8) {
+          renderCueRows(pane);
+        }
+        if (step === 16) {
+          renderMediaGrid(pane);
+          const dz = pane.querySelector('[data-role="dropzone"]');
+          const fi = pane.querySelector('[data-role="fileInput"]');
+          if (dz && fi) {
+            dz.addEventListener('dragover', e => {
+              e.preventDefault();
+              dz.classList.add('dragover');
+            });
+            dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+            dz.addEventListener('drop', e => {
+              e.preventDefault();
+              dz.classList.remove('dragover');
+              addFiles(e.dataTransfer.files, pane);
+            });
+            fi.addEventListener('change', e => {
+              addFiles(e.target.files, pane);
+              fi.value = '';
+            });
+          }
+        }
+        if (step === 15) {
+          renderWordStatus(pane, 'reason', state.wishReason);
+          renderWordStatus(pane, 'effect', state.wishEffect);
+        }
+      }
+
+      // =======================================================================
+      // CENTRAL EVENT DELEGATION (LOCKED DURING TRANSITIONS)
+      // =======================================================================
+      stepContainer.addEventListener('click', (e) => {
+        if (isTransitioning || !activePane || !activePane.contains(e.target)) return;
+
+        // 1. Primary / secondary actions
+        const actionEl = e.target.closest('[data-action]');
+        if (actionEl) {
+          const act = actionEl.dataset.action;
+          if (act === 'next') handleNext();
+          else if (act === 'prev') handlePrev();
+          else if (act === 'add-cue') {
+            syncCues(activePane);
+            state.cues.push({ time: '', desc: '' });
+            renderCueRows(activePane);
+          } else if (act === 'submit') handleSubmit(actionEl);
+          else if (act === 'copy') copySummary(actionEl);
+          else if (act === 'reset') resetForm();
+          return;
+        }
+
+        // 2. Multi-choice toggles
+        const choiceEl = e.target.closest('[data-choice-group]');
+        if (choiceEl) {
+          const group = choiceEl.dataset.choiceGroup;
+          const val = choiceEl.dataset.val;
+          if (state[group].has(val)) {
+            state[group].delete(val);
+            choiceEl.classList.remove('selected');
+            choiceEl.setAttribute('aria-pressed', 'false');
+          } else {
+            state[group].add(val);
+            choiceEl.classList.add('selected');
+            choiceEl.setAttribute('aria-pressed', 'true');
+          }
+          if (val === 'Andet') {
+            const wrap = activePane.querySelector(`[data-other-wrap="${group}"]`);
+            if (wrap) {
+              const open = state[group].has('Andet');
+              wrap.classList.toggle('open', open);
+              if (open) {
+                const inp = wrap.querySelector('input');
+                if (inp) inp.focus();
+              }
+            }
+          }
+          clearError(activePane);
+          return;
+        }
+
+        // 3. Branch single-choice buttons
+        const branchEl = e.target.closest('[data-branch]');
+        if (branchEl) {
+          const key = branchEl.dataset.branch;
+          const val = branchEl.dataset.val;
+          const stepAtClick = state.step;
+          state[key] = val;
+          activePane.querySelectorAll(`[data-branch="${key}"]`).forEach(btn => btn.classList.remove('selected'));
+          branchEl.classList.add('selected');
+          clearError(activePane);
+
+          setTimeout(() => {
+            if (!isTransitioning && state.step === stepAtClick) {
+              state.step = getNextStep(stepAtClick);
+              renderStep('next');
+            }
+          }, 120);
+          return;
+        }
+
+        // 4. 3x3 Stage grid cells
+        const zoneEl = e.target.closest('[data-zone]');
+        if (zoneEl) {
+          const z = zoneEl.dataset.zone;
+          if (state.stageZones.has(z)) {
+            state.stageZones.delete(z);
+            zoneEl.classList.remove('selected');
+            zoneEl.setAttribute('aria-pressed', 'false');
+          } else {
+            state.stageZones.add(z);
+            zoneEl.classList.add('selected');
+            zoneEl.setAttribute('aria-pressed', 'true');
+          }
+          return;
+        }
+
+        // 5. Remove music cue row
+        const rmCue = e.target.closest('[data-remove-cue]');
+        if (rmCue) {
+          syncCues(activePane);
+          const idx = Number(rmCue.dataset.removeCue);
+          if (state.cues.length > 1) state.cues.splice(idx, 1);
+          else state.cues[0] = { time: '', desc: '' };
+          renderCueRows(activePane);
+          return;
+        }
+
+        // 6. Dropzone trigger
+        const dz = e.target.closest('[data-role="dropzone"]');
+        if (dz) {
+          const fi = activePane.querySelector('[data-role="fileInput"]');
+          if (fi) fi.click();
+          return;
+        }
+
+        // 7. Remove uploaded media file
+        const rmFile = e.target.closest('[data-remove-file]');
+        if (rmFile) {
+          const id = rmFile.dataset.removeFile;
+          const idx = state.files.findIndex(f => f.id === id);
+          if (idx !== -1) {
+            URL.revokeObjectURL(state.files[idx].url);
+            state.files.splice(idx, 1);
+            renderMediaGrid(activePane);
+          }
+          return;
+        }
+      });
+
+      // Live word counter on Step 15
+      stepContainer.addEventListener('input', (e) => {
+        if (!activePane || !activePane.contains(e.target)) return;
+        const field = e.target.dataset.field;
+        if (field === 'wishReason') {
+          renderWordStatus(activePane, 'reason', e.target.value);
+          clearError(activePane);
+        } else if (field === 'wishEffect') {
+          renderWordStatus(activePane, 'effect', e.target.value);
+          clearError(activePane);
+        } else if (field) {
+          clearError(activePane);
+        }
+      });
+
+      // Full keyboard support: Enter advances on single-line inputs / intro / process
+      document.addEventListener('keydown', (e) => {
+        if (isTransitioning || e.key !== 'Enter') return;
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'TEXTAREA' || tag === 'BUTTON') return;
+        if (state.step === 1 || state.step === 2 || state.step === 3) {
+          e.preventDefault();
+          handleNext();
+        }
+      });
+
+      // =======================================================================
+      // SAVE, VALIDATE & NAVIGATE
+      // =======================================================================
+      function saveInputs() {
+        if (!activePane) return;
+        activePane.querySelectorAll('[data-field]').forEach(el => {
+          state[el.dataset.field] = el.value.trim();
+        });
+        if (state.step === 8) syncCues(activePane);
+      }
+
+      function handlePrev() {
+        if (isTransitioning) return;
+        saveInputs();
+        state.step = getPrevStep(state.step);
+        renderStep('prev');
+      }
+
+      function handleNext() {
+        if (isTransitioning) return;
+        saveInputs();
+        const s = state.step;
+
+        if (s === 3) {
+          if (!state.danceName || !state.choreographers) {
+            showError(activePane, 'Udfyld venligst både navn på dans eller sang samt navn på koreografer for at gå videre.');
+            return;
+          }
+        } else if (s === 4) {
+          if (state.moods.size === 0) {
+            showError(activePane, 'Vælg venligst mindst én stemning, der beskriver jeres dans.');
+            return;
+          }
+        } else if (s === 5 && !state.hasSetting) {
+          showError(activePane, 'Vælg venligst om dansen har et konkret miljø eller en fortælling.');
+          return;
+        } else if (s === 7 && state.movements.size === 0) {
+          showError(activePane, 'Vælg venligst mindst én beskrivelse af bevægelserne og energien.');
+          return;
+        } else if (s === 10 && !state.hasFocus) {
+          showError(activePane, 'Vælg venligst om der er bestemte soloer eller positioner på scenen.');
+          return;
+        } else if (s === 12 && !state.hasProps) {
+          showError(activePane, 'Vælg venligst om I bruger rekvisitter eller særlige kostumer.');
+          return;
+        } else if (s === 14 && !state.hasSpecificWish) {
+          showError(activePane, 'Vælg venligst om I har et specifikt lysønske eller ej.');
+          return;
+        } else if (s === 15) {
+          const wishWords = countWords(state.specificWish);
+          const reasonWords = renderWordStatus(activePane, 'reason', state.wishReason, true);
+          const effectWords = renderWordStatus(activePane, 'effect', state.wishEffect, true);
+          if (wishWords < 1 || reasonWords < 7 || effectWords < 7) {
+            showError(activePane, 'Udfyld hvad ønsket er, og skriv mindst 7 ord i både begrundelsen og effekten for dansen og publikum.');
+            return;
+          }
+        }
+
+        state.step = getNextStep(s);
+        renderStep('next');
+      }
+
+      // =======================================================================
+      // CUES & FILES (WITH BASE64 FOR <= 4 MB)
+      // =======================================================================
+      function syncCues(pane) {
+        const rows = pane.querySelectorAll('.cue-row');
+        if (!rows.length) return;
+        state.cues = Array.from(rows).map(r => ({
+          time: r.querySelector('.cue-time').value.trim(),
+          desc: r.querySelector('.cue-desc').value.trim()
+        }));
+      }
+
+      function renderCueRows(pane) {
+        const list = pane.querySelector('[data-role="cueList"]');
+        if (!list) return;
+        list.innerHTML = state.cues.map((c, i) => `
+          <div class="cue-row">
+            <input class="input input-mono cue-time" type="text" aria-label="Tidskode eller del af sangen" placeholder="01:12 · Omkvæd" value="${esc(c.time)}" />
+            <input class="input cue-desc" type="text" aria-label="Hvad sker der i dansen" placeholder="Alle fryser på beatet" value="${esc(c.desc)}" />
+            <button type="button" class="icon-btn cue-remove" data-remove-cue="${i}" aria-label="Fjern markering">✕</button>
+          </div>
+        `).join('');
+      }
+
+      function addFiles(fileList, pane) {
+        Array.from(fileList).forEach(file => {
+          if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) return;
+          const entry = {
+            id: Math.random().toString(36).slice(2, 9),
+            name: file.name,
+            size: file.size,
+            mimeType: file.type,
+            url: URL.createObjectURL(file),
+            base64: null
+          };
+          state.files.push(entry);
+
+          if (file.size <= MAX_BASE64_BYTES) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const result = String(reader.result || '');
+              const commaIdx = result.indexOf(',');
+              entry.base64 = commaIdx !== -1 ? result.slice(commaIdx + 1) : result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+        renderMediaGrid(pane);
+      }
+
+      function renderMediaGrid(pane) {
+        const grid = pane.querySelector('[data-role="mediaGrid"]');
+        if (!grid) return;
+        if (state.files.length === 0) {
+          grid.innerHTML = '';
+          return;
+        }
+        grid.innerHTML = state.files.map(f => `
+          <div class="media-item">
+            ${f.mimeType.startsWith('video/')
+              ? `<video class="media-preview" src="${f.url}" muted playsinline controls></video>`
+              : `<img class="media-preview" src="${f.url}" alt="${esc(f.name)}" />`
+            }
+            <button type="button" class="media-remove" data-remove-file="${f.id}" aria-label="Fjern ${esc(f.name)}">✕</button>
+            <div class="media-meta">
+              <div class="media-name" title="${esc(f.name)}">${esc(f.name)}</div>
+              <div class="media-size">${formatSizeMB(f.size)}${f.size > MAX_BASE64_BYTES ? ' · over 4 MB' : ''}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // =======================================================================
+      // SUBMISSION, GOOGLE SHEETS PAYLOAD & RECEIPT
+      // =======================================================================
+      function setToList(set, otherVal) {
+        const arr = Array.from(set).filter(v => v !== 'Andet');
+        if (set.has('Andet')) arr.push(otherVal ? `Andet: ${otherVal}` : 'Andet');
+        return arr;
+      }
+
+      function buildPayload() {
+        const musicCues = state.cues
+          .filter(c => c.time || c.desc)
+          .map(c => `${c.time || 'Tid ikke angivet'}: ${c.desc || '-'}`);
+
+        const uploadableFiles = state.files
+          .filter(f => f.base64)
+          .map(f => ({
+            name: f.name,
+            mimeType: f.mimeType,
+            base64: f.base64
+          }));
+
+        return {
+          danceName: state.danceName,
+          choreographers: state.choreographers,
+          dancerCount: state.dancerCount || 'Ikke angivet',
+          moods: setToList(state.moods, state.moodOther),
+          moodDetails: state.moodDetails,
+          hasSetting: state.hasSetting,
+          settingDesc: state.hasSetting === 'Ja' ? state.settingDesc : '',
+          moodboardLink: state.hasSetting === 'Ja' ? state.moodboardLink : '',
+          movements: setToList(state.movements, state.movementOther),
+          musicCues,
+          references: state.references,
+          hasFocus: state.hasFocus,
+          stageZones: state.hasFocus === 'Ja' ? Array.from(state.stageZones) : [],
+          stageUsage: state.hasFocus === 'Ja' ? Array.from(state.stageUsage) : [],
+          soloDetails: state.hasFocus === 'Ja' ? state.soloDetails : '',
+          hasProps: state.hasProps,
+          propsList: state.hasProps === 'Ja' ? setToList(state.props, state.propsOther) : [],
+          propsDetails: state.hasProps === 'Ja' ? state.propsDetails : '',
+          hasSpecificWish: state.hasSpecificWish,
+          specificWish: state.hasSpecificWish === 'Ja' ? state.specificWish : '',
+          wishReason: state.hasSpecificWish === 'Ja' ? state.wishReason : '',
+          wishEffect: state.hasSpecificWish === 'Ja' ? state.wishEffect : '',
+          mediaLink: state.mediaLink,
+          files: uploadableFiles,
+          otherNotes: state.otherNotes
+        };
+      }
+
+      async function handleSubmit(btn) {
+        if (isTransitioning) return;
+        saveInputs();
+        btn.disabled = true;
+        btn.textContent = 'Sender...';
+
+        const payload = buildPayload();
+        if (WEBHOOK_URL && WEBHOOK_URL.trim() !== '') {
+          try {
+            await fetch(WEBHOOK_URL.trim(), {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+          } catch (err) {
+            console.error('Webhook-fejl:', err);
+          }
+        }
+
+        state.step = 18;
+        renderStep('next');
+      }
+
+      function getSummaryEntries(p) {
+        const fileNames = state.files.map(f => `${f.name} (${formatSizeMB(f.size)})`);
+        return [
+          ['Dans eller sang', p.danceName],
+          ['Koreografer', p.choreographers],
+          ['Ca. antal dansere', p.dancerCount],
+          ['Stemning', p.moods.join(', ')],
+          p.moodDetails ? ['Uddybning af stemning', p.moodDetails] : null,
+          ['Miljø eller fortælling', p.hasSetting],
+          p.settingDesc ? ['Beskrivelse af miljø eller fortælling', p.settingDesc] : null,
+          p.moodboardLink ? ['Moodboard', p.moodboardLink] : null,
+          ['Bevægelser og energi', p.movements.join(', ')],
+          p.musicCues.length ? ['Musikmarkeringer', p.musicCues.join('\n')] : null,
+          p.references ? ['Referencer', p.references] : null,
+          ['Fokus på scenen', p.hasFocus],
+          p.stageZones.length ? ['Markerede scenezoner', p.stageZones.join(', ')] : null,
+          p.stageUsage.length ? ['Generel brug af scenen', p.stageUsage.join(', ')] : null,
+          p.soloDetails ? ['Soloer og positioner', p.soloDetails] : null,
+          ['Rekvisitter og kostumer', p.hasProps],
+          p.propsList.length ? ['Detaljer om kostumer og rekvisitter', p.propsList.join(', ')] : null,
+          p.propsDetails ? ['Bemærkning om rekvisitter', p.propsDetails] : null,
+          ['Specifikt lysønske', p.hasSpecificWish],
+          p.specificWish ? ['Ønske', p.specificWish] : null,
+          p.wishReason ? ['Begrundelse', p.wishReason] : null,
+          p.wishEffect ? ['Effekt for dansen og publikum', p.wishEffect] : null,
+          fileNames.length ? ['Uploadede filer', fileNames.join('\n')] : null,
+          p.mediaLink ? ['Link til større filer', p.mediaLink] : null,
+          p.otherNotes ? ['Øvrige bemærkninger', p.otherNotes] : null
+        ].filter(Boolean);
+      }
+
+      function buildReceiptHtml() {
+        const p = buildPayload();
+        const entries = getSummaryEntries(p);
+        const rowsHtml = entries.map(([k, v]) => `
+          <div class="summary-row">
+            <div class="summary-key">${esc(k)}</div>
+            <div class="summary-val">${esc(v)}</div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="kicker-row">${MOTIFS.done}<span class="kicker-label">Kvittering</span></div>
+          <h1 class="step-heading" tabindex="-1">Lysplan modtaget</h1>
+          <p class="step-lead">Tak for jeres input til ${esc(p.danceName)}. Nedenfor kan I se opsummeringen af det, I har udfyldt.</p>
+          <div class="summary-list">${rowsHtml}</div>
+          <div class="receipt-actions">
+            <button type="button" class="btn btn-primary" data-action="copy">Kopiér opsummering</button>
+            <button type="button" class="btn btn-secondary" data-action="reset">Udfyld for en ny dans</button>
+          </div>
+        `;
+      }
+
+      function copySummary(btn) {
+        const p = buildPayload();
+        const entries = getSummaryEntries(p);
+        const plain = `LYSPLAN — SAG-SHOW 2027\n-----------------------\n` +
+          entries.map(([k, v]) => `${k}:\n${v}`).join('\n\n');
+
+        const ta = document.createElement('textarea');
+        ta.value = plain;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          btn.textContent = 'Kopieret til udklipsholder';
+          setTimeout(() => { btn.textContent = 'Kopiér opsummering'; }, 2200);
+        } catch (err) {
+          console.error(err);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function resetForm() {
+        if (isTransitioning) return;
+        state.files.forEach(f => URL.revokeObjectURL(f.url));
+        Object.assign(state, {
+          step: 1,
+          danceName: '', choreographers: '', dancerCount: '',
+          moodOther: '', moodDetails: '', hasSetting: null,
+          settingDesc: '', moodboardLink: '', movementOther: '',
+          cues: [{ time: '', desc: '' }], references: '',
+          hasFocus: null, soloDetails: '', hasProps: null,
+          propsOther: '', propsDetails: '', hasSpecificWish: null,
+          specificWish: '', wishReason: '', wishEffect: '',
+          mediaLink: '', files: [], otherNotes: ''
+        });
+        state.moods.clear();
+        state.movements.clear();
+        state.stageZones.clear();
+        state.stageUsage.clear();
+        state.props.clear();
+        renderStep('prev');
+      }
+
+      // =======================================================================
+      // THEME TOGGLE (STAGE INK / EDITORIAL PAPER)
+      // =======================================================================
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        themeIcon.innerHTML = next === 'dark'
+          ? `<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      });
+
+      // Start on Step 1
+      renderStep('next', true);
+    });
+  </script>
+</body>
+</html>
