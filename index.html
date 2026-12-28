@@ -534,6 +534,21 @@
       background-color: var(--accent-tint);
     }
 
+    .branch-btn.subtle-highlight {
+      border-color: oklch(79% 0.14 78 / 0.28);
+      background-color: oklch(79% 0.14 78 / 0.04);
+    }
+
+    [data-theme="light"] .branch-btn.subtle-highlight {
+      border-color: oklch(54% 0.14 55 / 0.24);
+      background-color: oklch(54% 0.14 55 / 0.035);
+    }
+
+    .branch-btn.subtle-highlight.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
     .branch-btn .choice-indicator {
       border-radius: 50%;
     }
@@ -549,6 +564,30 @@
       font-size: 13.5px;
       color: var(--text-muted);
       margin: 0;
+    }
+
+    .branch-btn.recommended {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-tint), var(--surface));
+    }
+
+    .branch-btn.recommended:hover {
+      background: linear-gradient(135deg, oklch(79% 0.14 78 / 0.16), var(--surface-hover));
+    }
+
+    .branch-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      background-color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
     }
 
     .other-wrap {
@@ -1801,7 +1840,7 @@
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
-                <button type="button" class="branch-btn ${state.hasSetting === 'Nej' ? 'selected' : ''}" data-branch="hasSetting" data-value="Nej" aria-pressed="${state.hasSetting === 'Nej'}">
+                <button type="button" class="branch-btn subtle-highlight ${state.hasSetting === 'Nej' ? 'selected' : ''}" data-branch="hasSetting" data-value="Nej" aria-pressed="${state.hasSetting === 'Nej'}">
                   <div>
                     <p class="branch-title">Nej, det er ren abstrakt stemning</p>
                     <p class="branch-sub">Vi springer videre til bevægelser og energi.</p>
@@ -1904,7 +1943,7 @@
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
-                <button type="button" class="branch-btn ${state.hasFocus === 'Nej' ? 'selected' : ''}" data-branch="hasFocus" data-value="Nej" aria-pressed="${state.hasFocus === 'Nej'}">
+                <button type="button" class="branch-btn subtle-highlight ${state.hasFocus === 'Nej' ? 'selected' : ''}" data-branch="hasFocus" data-value="Nej" aria-pressed="${state.hasFocus === 'Nej'}">
                   <div>
                     <p class="branch-title">Nej / ikke fastlagt endnu</p>
                     <p class="branch-sub">Vi tager det løbende, når vi står på scenen.</p>
@@ -1970,7 +2009,7 @@
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
-                <button type="button" class="branch-btn ${state.hasProps === 'Nej' ? 'selected' : ''}" data-branch="hasProps" data-value="Nej" aria-pressed="${state.hasProps === 'Nej'}">
+                <button type="button" class="branch-btn subtle-highlight ${state.hasProps === 'Nej' ? 'selected' : ''}" data-branch="hasProps" data-value="Nej" aria-pressed="${state.hasProps === 'Nej'}">
                   <div>
                     <p class="branch-title">Nej / ikke noget særligt endnu</p>
                     <p class="branch-sub">Vi går videre til næste trin.</p>
@@ -2015,10 +2054,10 @@
               <h1 class="step-heading" tabindex="-1">Har I et helt specifikt lysønske?</h1>
               <p class="step-lead">For de fleste numre er jeres intentioner rigeligt — og giver os frihed til at skabe det stærkeste udtryk. Men har I en konkret idé, I brænder for, kan I skrive den her.</p>
               <div class="branch-list">
-                <button type="button" class="branch-btn ${state.hasSpecificWish === 'Nej' ? 'selected' : ''}" data-branch="hasSpecificWish" data-value="Nej" aria-pressed="${state.hasSpecificWish === 'Nej'}">
+                <button type="button" class="branch-btn subtle-highlight ${state.hasSpecificWish === 'Nej' ? 'selected' : ''}" data-branch="hasSpecificWish" data-value="Nej" aria-pressed="${state.hasSpecificWish === 'Nej'}">
                   <div>
                     <p class="branch-title">Nej, vi lader lysgruppen arbejde ud fra vores intentioner</p>
-                    <p class="branch-sub">Anbefalet — giver lysgruppen bedst mulighed for at løfte helheden.</p>
+                    <p class="branch-sub">Giver lysgruppen bedst mulighed for at løfte helheden.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
@@ -2072,21 +2111,21 @@
 
           case 16:
             return `
-              <div class="kicker-row">${MOTIFS.media}<span class="kicker-label">Billeder og video</span></div>
-              <h1 class="step-heading" tabindex="-1">Billeder, skitser eller videoer</h1>
-              <p class="step-lead">Vedhæft gerne små billeder eller skitser (op til 600 KB) direkte her. Til videoer og større filer indsætter I bare et link til Google Drev, Dropbox eller YouTube nedenfor.</p>
+              <div class="kicker-row">${MOTIFS.media}<span class="kicker-label">Demo, video & billeder</span></div>
+              <h1 class="step-heading" tabindex="-1">Del gerne jeres seneste demo eller en dansevideo</h1>
+              <p class="step-lead">Hvis I har et link til den <strong>demo, I senest har øvet med</strong>, eller <strong>videoer af at I danser</strong> (fx fra træning), må I meget gerne dele det her — det hjælper os enormt meget med at forstå dansen, musikken og energien.</p>
               <div class="field">
-                <span class="field-label">Upload små billeder<span class="opt-mark">(valgfrit)</span></span>
+                <label class="field-label" for="f-mediaLink">Link til seneste demo, dansevideoer eller større filer (Google Drev, Dropbox, YouTube m.m.)<span class="opt-mark">(valgfrit, men en kæmpe hjælp)</span></label>
+                <input id="f-mediaLink" data-field="mediaLink" class="input" type="url" placeholder="https://drive.google.com/..." value="${esc(state.mediaLink)}" />
+              </div>
+              <div class="field">
+                <span class="field-label">Upload små billeder eller skitser<span class="opt-mark">(valgfrit)</span></span>
                 <button type="button" data-role="dropzone" class="dropzone">
                   <p class="dropzone-title">Træk billeder hertil, eller klik for at vælge</p>
-                  <p class="dropzone-sub">JPG eller PNG op til 600 KB. Til videoer og store filer: brug linkfeltet herunder.</p>
+                  <p class="dropzone-sub">JPG eller PNG op til 600 KB. Til lydfiler, videoer og store filer: brug linkfeltet herover.</p>
                 </button>
                 <input data-role="fileInput" type="file" accept="image/*" multiple style="display:none;" />
                 <div data-role="mediaGrid" class="media-grid"></div>
-              </div>
-              <div class="field">
-                <label class="field-label" for="f-mediaLink">Link til videoer eller større filer (Google Drev, Dropbox eller YouTube)<span class="opt-mark">(valgfrit)</span></label>
-                <input id="f-mediaLink" data-field="mediaLink" class="input" type="url" placeholder="https://drive.google.com/..." value="${esc(state.mediaLink)}" />
               </div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
