@@ -1444,15 +1444,9 @@
       doc,
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-    import {
-      getStorage,
-      ref,
-      uploadBytes,
-      getDownloadURL
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
 
     // =========================================================================
-    // FIREBASE KONFIGURATION
+    // FIREBASE KONFIGURATION (kun gratis Cloud Firestore — ingen Storage!)
     // Indsæt dine egne værdier fra Firebase Console -> Projektindstillinger.
     // Så længe apiKey er tom eller en placeholder, kører siden automatisk i
     // "Lokal demo-tilstand" (localStorage), så du kan teste alt med det samme.
@@ -1469,7 +1463,7 @@
     const FIRESTORE_COLLECTION = 'sag_show_2027_svar';
     const LOCAL_STORAGE_KEY = 'sag_show_2027_svar_demo_v1';
     const ADMIN_PIN = '2402';
-    const MAX_LOCAL_BASE64_BYTES = 2 * 1024 * 1024;
+    const MAX_INLINE_IMAGE_BYTES = 600 * 1024; // 600 KB max for inline billede i Firestore
 
     const isFirebaseConfigured = Boolean(
       firebaseConfig.apiKey &&
@@ -1478,12 +1472,10 @@
     );
 
     let db = null;
-    let storage = null;
     if (isFirebaseConfigured) {
       try {
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
-        storage = getStorage(app);
       } catch (err) {
         console.error('Firebase init-fejl:', err);
       }
@@ -2084,18 +2076,18 @@
             return `
               <div class="kicker-row">${MOTIFS.media}<span class="kicker-label">Billeder og video</span></div>
               <h1 class="step-heading" tabindex="-1">Billeder, skitser eller videoer</h1>
-              <p class="step-lead">Upload gerne billeder eller korte prøveklip direkte her. Til meget store videofiler kan I også indsætte et link nedenfor.</p>
+              <p class="step-lead">Vedhæft gerne små billeder eller skitser (op til 600 KB) direkte her. Til videoer og større filer indsætter I bare et link til Google Drev, Dropbox eller YouTube nedenfor.</p>
               <div class="field">
-                <span class="field-label">Upload filer<span class="opt-mark">(valgfrit)</span></span>
+                <span class="field-label">Upload små billeder<span class="opt-mark">(valgfrit)</span></span>
                 <button type="button" data-role="dropzone" class="dropzone">
-                  <p class="dropzone-title">Træk filer hertil, eller klik for at vælge</p>
-                  <p class="dropzone-sub">Billeder og korte videoer (JPG, PNG, MP4, MOV).</p>
+                  <p class="dropzone-title">Træk billeder hertil, eller klik for at vælge</p>
+                  <p class="dropzone-sub">JPG eller PNG op til 600 KB. Til videoer og store filer: brug linkfeltet herunder.</p>
                 </button>
-                <input data-role="fileInput" type="file" accept="image/*,video/*" multiple style="display:none;" />
+                <input data-role="fileInput" type="file" accept="image/*" multiple style="display:none;" />
                 <div data-role="mediaGrid" class="media-grid"></div>
               </div>
               <div class="field">
-                <label class="field-label" for="f-mediaLink">Link til større filer (Google Drev, Dropbox eller YouTube)<span class="opt-mark">(valgfrit)</span></label>
+                <label class="field-label" for="f-mediaLink">Link til videoer eller større filer (Google Drev, Dropbox eller YouTube)<span class="opt-mark">(valgfrit)</span></label>
                 <input id="f-mediaLink" data-field="mediaLink" class="input" type="url" placeholder="https://drive.google.com/..." value="${esc(state.mediaLink)}" />
               </div>
               <div class="action-bar">
@@ -2511,7 +2503,7 @@
 
       function addFiles(fileList, pane) {
         Array.from(fileList).forEach(file => {
-          if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) return;
+          if (!file.type.startsWith('image/')) return;
           const entry = {
             id: Math.random().toString(36).slice(2, 9),
             name: file.name,
@@ -2523,7 +2515,7 @@
           };
           state.files.push(entry);
 
-          if (!isFirebaseConfigured && file.size <= MAX_LOCAL_BASE64_BYTES) {
+          if (file.size <= MAX_INLINE_IMAGE_BYTES) {
             const reader = new FileReader();
             reader.onload = () => {
               entry.dataUrl = String(reader.result || '');
@@ -2666,29 +2658,18 @@
 
       async function saveSubmissionToBackend() {
         const timestamp = Date.now();
-        const safeDance = (state.danceName || 'dans')
-          .toLowerCase()
-          .replace(/[^a-z0-9æøå_-]+/gi, '_')
-          .slice(0, 40);
 
-        if (db && storage) {
-          const uploadedMedia = [];
-          for (const f of state.files) {
-            if (!f.fileObj) continue;
-            const safeFile = f.name.replace(/[^a-z0-9._-]+/gi, '_');
-            const storagePath = `uploads/${safeDance}_${timestamp}/${safeFile}`;
-            const fileRef = ref(storage, storagePath);
-            await uploadBytes(fileRef, f.fileObj);
-            const downloadUrl = await getDownloadURL(fileRef);
-            uploadedMedia.push({
-              name: f.name,
-              mimeType: f.mimeType,
-              size: f.size,
-              url: downloadUrl
-            });
-          }
+        const inlineMedia = state.files
+          .filter(f => f.dataUrl && f.size <= MAX_INLINE_IMAGE_BYTES)
+          .map(f => ({
+            name: f.name,
+            mimeType: f.mimeType,
+            size: f.size,
+            url: f.dataUrl
+          }));
 
-          const payload = buildPayload(uploadedMedia);
+        if (db) {
+          const payload = buildPayload(inlineMedia);
           await addDoc(collection(db, FIRESTORE_COLLECTION), {
             ...payload,
             createdAt: serverTimestamp()
@@ -2717,7 +2698,7 @@
         if (isTransitioning) return;
         saveInputs();
         btn.disabled = true;
-        btn.textContent = state.files.length > 0 && db ? 'Uploader filer...' : 'Sender...';
+        btn.textContent = 'Sender...';
 
         try {
           await saveSubmissionToBackend();
