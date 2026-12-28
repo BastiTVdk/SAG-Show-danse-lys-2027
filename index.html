@@ -945,6 +945,420 @@
       background-color: var(--surface-hover);
       border-color: var(--hairline-strong);
     }
+
+    /* =========================================================================
+       HIDDEN PIN MODAL & ADMIN DASHBOARD (EDITORIAL STAGE INK / PAPER)
+       ========================================================================= */
+    .brand-title {
+      cursor: default;
+      user-select: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: oklch(10% 0.005 65 / 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .pin-dialog {
+      width: 100%;
+      max-width: 360px;
+      background-color: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 14px;
+      padding: 28px 24px 24px;
+    }
+
+    .pin-dialog.shake {
+      animation: pinShake 320ms var(--ease-out);
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-8px, 0, 0); }
+      50% { transform: translate3d(8px, 0, 0); }
+      75% { transform: translate3d(-5px, 0, 0); }
+    }
+
+    .pin-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .pin-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+
+    .pin-input {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      letter-spacing: 0.45em;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .pin-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-tint);
+    }
+
+    .pin-error {
+      font-size: 13px;
+      color: var(--error);
+      min-height: 18px;
+      margin: 0 0 14px;
+    }
+
+    .pin-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .admin-overlay.open {
+      display: flex;
+    }
+
+    .admin-header {
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .admin-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .admin-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      color: var(--text-muted);
+      background-color: var(--surface);
+    }
+
+    .admin-badge.firebase {
+      border-color: var(--success);
+      color: var(--success);
+      background-color: var(--success-tint);
+    }
+
+    .admin-badge.local {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-actions .btn {
+      min-height: 36px;
+      padding: 0 14px;
+      font-size: 13.5px;
+    }
+
+    .admin-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    @media (max-width: 820px) {
+      .admin-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .admin-sidebar {
+        max-height: 38vh;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+    }
+
+    .admin-sidebar {
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background-color: var(--bg);
+    }
+
+    .admin-search-wrap {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .admin-search {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text);
+    }
+    .admin-search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .admin-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .admin-list-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .admin-list-item:hover {
+      background-color: var(--surface);
+    }
+    .admin-list-item.active {
+      background-color: var(--accent-tint);
+      border-color: var(--accent);
+    }
+
+    .admin-item-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin: 0 0 2px;
+      color: var(--text);
+    }
+
+    .admin-item-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .admin-item-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-top: 4px;
+    }
+
+    .admin-detail {
+      overflow-y: auto;
+      padding: 28px 32px 64px;
+    }
+
+    @media (max-width: 600px) {
+      .admin-header { padding: 12px 16px; }
+      .admin-detail { padding: 20px 16px 48px; }
+    }
+
+    .admin-detail-inner {
+      max-width: 720px;
+    }
+
+    .admin-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 22px;
+    }
+
+    .admin-detail-heading {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .admin-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .admin-tag {
+      font-size: 12.5px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .admin-section {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .admin-section-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .admin-section-text {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .admin-stage-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 340px;
+      margin: 10px 0 12px;
+      padding: 10px;
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      background-color: var(--surface);
+    }
+
+    .admin-stage-cell {
+      padding: 8px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg);
+      color: var(--text-faint);
+      font-size: 11.5px;
+      text-align: center;
+    }
+
+    .admin-stage-cell.active {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .admin-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .admin-media-card {
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .admin-media-card img,
+    .admin-media-card video {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      background-color: #000;
+    }
+
+    .admin-media-caption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-delete-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      background-color: transparent;
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger:hover {
+      background-color: var(--error-tint);
+    }
+
+    .admin-empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
@@ -978,280 +1392,384 @@
     </div>
   </main>
 
-  <script>
+  <!-- Hidden Admin PIN Modal (Ctrl+Shift+L / Cmd+Shift+L or 5x click on brand) -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div id="pinDialog" class="pin-dialog">
+      <h2 id="pinModalTitle" class="pin-title">Lyskoordi login</h2>
+      <p class="pin-sub">Indtast 4-cifret adgangskode for at åbne indkomne svar.</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="4-cifret PIN-kode" />
+      <p id="pinError" class="pin-error" aria-live="polite"></p>
+      <div class="pin-actions">
+        <button type="button" id="pinCancelBtn" class="btn btn-secondary">Annuller</button>
+        <button type="button" id="pinSubmitBtn" class="btn btn-primary">Lås op</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Overlay -->
+  <section id="adminOverlay" class="admin-overlay" aria-label="Lyskoordi Admin Dashboard">
+    <header class="admin-header">
+      <div class="admin-title-group">
+        <h2 class="admin-title">Lyskoordi — Indkomne svar</h2>
+        <span id="adminCountBadge" class="admin-badge">0 svar</span>
+        <span id="adminStatusBadge" class="admin-badge local">Lokal demo-tilstand</span>
+      </div>
+      <div class="admin-actions">
+        <button type="button" id="adminExportBtn" class="btn btn-secondary">Eksportér CSV</button>
+        <button type="button" id="adminRefreshBtn" class="btn btn-secondary">Opdater</button>
+        <button type="button" id="adminCloseBtn" class="btn btn-primary">Luk admin</button>
+      </div>
+    </header>
+    <div class="admin-body">
+      <aside class="admin-sidebar">
+        <div class="admin-search-wrap">
+          <input id="adminSearch" class="admin-search" type="search" placeholder="Søg på dans eller koreograf..." aria-label="Søg i indkomne svar" />
+        </div>
+        <div id="adminList" class="admin-list"></div>
+      </aside>
+      <div id="adminDetail" class="admin-detail">
+        <div class="admin-empty">Vælg en dans i listen for at se detaljerne.</div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
+
     // =========================================================================
-    // GOOGLE SHEETS WEBHOOK KONFIGURATION
-    // Indsæt din Google Apps Script Web App URL herunder for at sende svar og
-    // filer (op til 4 MB) direkte til dit Google Sheet — uanset hvor på nettet
-    // denne HTML-fil ligger (GitHub Pages, lokalt eller eget domæne).
+    // FIREBASE KONFIGURATION
+    // Indsæt dine egne værdier fra Firebase Console -> Projektindstillinger.
+    // Så længe apiKey er tom eller en placeholder, kører siden automatisk i
+    // "Lokal demo-tilstand" (localStorage), så du kan teste alt med det samme.
     // =========================================================================
-    const WEBHOOK_URL = "";
-    const MAX_BASE64_BYTES = 4 * 1024 * 1024; // 4 MB grænse for direkte base64-upload
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const CHECK_ICON = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 L4.8 9.2 L10 3"/></svg>`;
-      const ALERT_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
-      const SMALL_CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const FIRESTORE_COLLECTION = 'sag_show_2027_svar';
+    const LOCAL_STORAGE_KEY = 'sag_show_2027_svar_demo_v1';
+    const ADMIN_PIN = '2402';
+    const MAX_LOCAL_BASE64_BYTES = 2 * 1024 * 1024;
 
-      // Bespoke 1.25px monochrome line-art motifs (28px, inline beside kicker)
-      const MOTIFS = {
-        beam: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="6" r="2.5"/><path d="M12 8.5 L5 23 M16 8.5 L23 23 M3 23 H25"/></svg>`,
-        steps: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="22" cy="14" r="2"/><path d="M8 14 H12 M16 14 H20"/></svg>`,
-        note: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20V8l10-2v12"/><circle cx="8.5" cy="20" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/></svg>`,
-        mood: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="14" cy="14" r="9"/><circle cx="14" cy="14" r="4"/></svg>`,
-        compass: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="9"/><polygon points="14,8 16.5,14 14,20 11.5,14"/></svg>`,
-        wave: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M3 15 Q8 6 14 14 T25 13"/></svg>`,
-        tempo: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M6 20 V11 M11 20 V7 M16 20 V13 M21 20 V9"/></svg>`,
-        media: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="20" height="16" rx="2.5"/><polygon points="12,11 18,14 12,17"/></svg>`,
-        stage: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="20" height="16" rx="2"/><path d="M10.7 6 V22 M17.3 6 V22 M4 11.3 H24 M4 16.7 H24"/></svg>`,
-        prop: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="14,4 23,12 14,24 5,12"/><path d="M5 12 H23"/></svg>`,
-        wish: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4 L16 12 L24 14 L16 16 L14 24 L12 16 L4 14 L12 12 Z"/></svg>`,
-        send: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 5 L12 16 M23 5 L16 23 L12 16 L5 12 Z"/></svg>`,
-        done: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M9.5 14.5 L12.5 17.5 L18.5 11"/></svg>`
-      };
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes('DIN_') &&
+      firebaseConfig.projectId
+    );
 
-      // =======================================================================
-      // FORM STATE (18 STEPS: 1–17 + 18 RECEIPT)
-      // =======================================================================
-      const state = {
-        step: 1,
-        danceName: '',
-        choreographers: '',
-        dancerCount: '',
-        moods: new Set(),
-        moodOther: '',
-        moodDetails: '',
-        hasSetting: null,
-        settingDesc: '',
-        moodboardLink: '',
-        movements: new Set(),
-        movementOther: '',
-        cues: [{ time: '', desc: '' }],
-        references: '',
-        hasFocus: null,
-        stageZones: new Set(),
-        stageUsage: new Set(),
-        soloDetails: '',
-        hasProps: null,
-        props: new Set(),
-        propsOther: '',
-        propsDetails: '',
-        hasSpecificWish: null,
-        specificWish: '',
-        wishReason: '',
-        wishEffect: '',
-        mediaLink: '',
-        files: [],
-        otherNotes: ''
-      };
+    let db = null;
+    let storage = null;
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        storage = getStorage(app);
+      } catch (err) {
+        console.error('Firebase init-fejl:', err);
+      }
+    }
 
+    // In-memory fallback if localStorage is blocked by sandboxed iframe
+    let memorySubmissions = [];
+
+    function readLocalSubmissions() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return memorySubmissions;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : memorySubmissions;
+      } catch {
+        return memorySubmissions;
+      }
+    }
+
+    function writeLocalSubmissions(list) {
+      memorySubmissions = list;
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        console.warn('Kunne ikke gemme i localStorage (bruger hukommelse):', err);
+      }
+    }
+
+    function initApp() {
       const stepContainer = document.getElementById('stepContainer');
       const stepCounter = document.getElementById('stepCounter');
       const progressFill = document.getElementById('progressFill');
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
 
-      let activePane = null;
+      const CHECK_ICON = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 L4.8 9.2 L10 3"/></svg>`;
+
+      const MOTIFS = {
+        beam: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="6" r="2.5"/><path d="M11.5 8.5L5 23h18L16.5 8.5"/><path d="M9 17.5h10"/></svg>`,
+        process: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="14" r="2.2"/><circle cx="14" cy="14" r="2.2"/><circle cx="22" cy="14" r="2.2"/><path d="M8.5 14h3.3M16.2 14h3.3"/></svg>`,
+        info: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="18" height="18" rx="3"/><path d="M9.5 11h9M9.5 15h6M9.5 19h4"/></svg>`,
+        mood: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="M14 5a9 9 0 0 0 0 18V5z" fill="currentColor" fill-opacity="0.14"/></svg>`,
+        story: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-7 4.5 5 3.5-4 6 6"/><circle cx="9.5" cy="9" r="2"/></svg>`,
+        motion: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-7 6-7 9 0s6 7 11-6"/></svg>`,
+        music: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17v-6M10 20V8M14 18v-8M18 22V6M22 16v-4"/></svg>`,
+        ref: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="6.5" width="19" height="15" rx="2.5"/><path d="M12 11l5 3-5 3v-6z"/></svg>`,
+        stage: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="18" height="18" rx="2"/><path d="M11 5v18M17 5v18M5 11h18M5 17h18"/></svg>`,
+        props: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l8 4.5v11L14 24l-8-4.5v-11L14 4z"/><path d="M14 13v11M22 8.5L14 13 6 8.5"/></svg>`,
+        wish: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v4M14 20v4M4 14h4M20 14h4M7.2 7.2l2.6 2.6M18.2 18.2l2.6 2.6M20.8 7.2l-2.6 2.6M9.8 18.2l-2.6 2.6"/><circle cx="14" cy="14" r="3"/></svg>`,
+        media: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V7M9.5 11.5L14 7l4.5 4.5"/><path d="M5 19v2.5A1.5 1.5 0 0 0 6.5 23h15a1.5 1.5 0 0 0 1.5-1.5V19"/></svg>`,
+        note: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22l4.5-1.2L21 10.3a2 2 0 0 0-2.8-2.8L7.7 18 6 22z"/></svg>`,
+        done: `<svg class="kicker-motif" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="9.5"/><path d="M9.5 14.5l3 3 6-6.5"/></svg>`
+      };
+
+      const MOOD_OPTIONS = [
+        'Storslået / episk',
+        'Intim / sårbar',
+        'Melankolsk / trist',
+        'Energisk / festlig',
+        'Aggressiv / intens',
+        'Mystisk / mørk',
+        'Legende / humoristisk',
+        'Romantisk / varm',
+        'Andet'
+      ];
+
+      const MOVEMENT_OPTIONS = [
+        'Bløde og flydende',
+        'Skarpe og præcise',
+        'Hurtige og eksplosive',
+        'Langsomme og tunge',
+        'Kaotiske / vilde',
+        'Store kontraster undervejs',
+        'Andet'
+      ];
+
+      const STAGE_ZONES = [
+        'Bag venstre', 'Bag midt', 'Bag højre',
+        'Midt venstre', 'Centrum', 'Midt højre',
+        'Foran venstre', 'Foran midt', 'Foran højre'
+      ];
+
+      const STAGE_USAGE_OPTIONS = [
+        'Langt fremme (ved scenekanten)',
+        'Midt på scenen',
+        'På bagscenen',
+        'Spredt ud over hele gulvet',
+        'I en tæt gruppe / formation'
+      ];
+
+      const PROPS_OPTIONS = [
+        'Meget mørkt / sort tøj',
+        'Meget lyst / hvidt tøj',
+        'Glimmer, spejle eller reflekterende materialer',
+        'Store rekvisitter på scenen (stole, borde m.m.)',
+        'Håndholdte rekvisitter',
+        'Andet'
+      ];
+
+      function createInitialState() {
+        return {
+          step: 1,
+          danceName: '',
+          choreographers: '',
+          dancerCount: '',
+          moods: new Set(),
+          moodOther: '',
+          moodDetails: '',
+          hasSetting: '',
+          settingDesc: '',
+          moodboardLink: '',
+          movements: new Set(),
+          movementOther: '',
+          cues: [{ time: '', desc: '' }],
+          references: '',
+          hasFocus: '',
+          stageZones: new Set(),
+          stageUsage: new Set(),
+          soloDetails: '',
+          hasProps: '',
+          props: new Set(),
+          propsOther: '',
+          propsDetails: '',
+          hasSpecificWish: '',
+          specificWish: '',
+          wishReason: '',
+          wishEffect: '',
+          files: [],
+          mediaLink: '',
+          otherNotes: ''
+        };
+      }
+
+      let state = createInitialState();
       let isTransitioning = false;
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // =======================================================================
-      // CONDITIONAL PATH LOGIC (1–18)
-      // =======================================================================
-      function getActivePath() {
-        const path = [1, 2, 3, 4, 5];
-        if (state.hasSetting !== 'Nej') path.push(6);
-        path.push(7, 8, 9, 10);
-        if (state.hasFocus !== 'Nej') path.push(11);
-        path.push(12);
-        if (state.hasProps !== 'Nej') path.push(13);
-        path.push(14);
-        if (state.hasSpecificWish !== 'Nej') path.push(15);
-        path.push(16, 17, 18);
-        return path;
-      }
-
-      function getNextStep(current) {
-        if (current === 5 && state.hasSetting === 'Nej') return 7;
-        if (current === 10 && state.hasFocus === 'Nej') return 12;
-        if (current === 12 && state.hasProps === 'Nej') return 14;
-        if (current === 14 && state.hasSpecificWish === 'Nej') return 16;
-        return Math.min(18, current + 1);
-      }
-
-      function getPrevStep(current) {
-        if (current === 7 && state.hasSetting === 'Nej') return 5;
-        if (current === 12 && state.hasFocus === 'Nej') return 10;
-        if (current === 14 && state.hasProps === 'Nej') return 12;
-        if (current === 16 && state.hasSpecificWish === 'Nej') return 14;
-        return Math.max(1, current - 1);
-      }
-
-      // =======================================================================
-      // UTILITIES
-      // =======================================================================
       function esc(str) {
-        return String(str || '')
+        return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function pad2(n) {
-        return String(n).padStart(2, '0');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       function countWords(text) {
         const trimmed = String(text || '').trim();
         if (!trimmed) return 0;
-        return trimmed.split(/\s+/).filter(w => /[a-zA-ZæøåÆØÅ0-9]/.test(w)).length;
+        return trimmed.split(/\s+/).filter(Boolean).length;
       }
 
       function formatSizeMB(bytes) {
-        const mb = bytes / (1024 * 1024);
-        if (mb < 0.1) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-        return `${mb.toFixed(1)} MB`;
+        if (!bytes) return '0 KB';
+        if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
       }
 
-      function renderChoiceGrid(options, selectedSet, groupName, includeOther = true) {
-        let html = `<div class="choice-grid">`;
-        options.forEach(opt => {
-          const isSel = selectedSet.has(opt);
-          html += `
-            <button type="button" class="choice-btn ${isSel ? 'selected' : ''}" data-choice-group="${groupName}" data-val="${esc(opt)}" aria-pressed="${isSel}">
-              <span>${esc(opt)}</span>
-              <span class="choice-indicator">${CHECK_ICON}</span>
-            </button>
-          `;
-        });
-        if (includeOther) {
-          const isOther = selectedSet.has('Andet');
-          html += `
-            <button type="button" class="choice-btn ${isOther ? 'selected' : ''}" data-choice-group="${groupName}" data-val="Andet" aria-pressed="${isOther}">
-              <span>Andet</span>
-              <span class="choice-indicator">${CHECK_ICON}</span>
-            </button>
-          `;
+      function getVisibleSteps() {
+        const steps = [1, 2, 3, 4, 5];
+        if (state.hasSetting === 'Ja') steps.push(6);
+        steps.push(7, 8, 9, 10);
+        if (state.hasFocus === 'Ja') steps.push(11);
+        steps.push(12);
+        if (state.hasProps === 'Ja') steps.push(13);
+        steps.push(14);
+        if (state.hasSpecificWish === 'Ja') steps.push(15);
+        steps.push(16, 17);
+        return steps;
+      }
+
+      function updateHeader() {
+        const visible = getVisibleSteps();
+        if (state.step === 18) {
+          stepCounter.textContent = 'Færdig';
+          progressFill.style.transform = 'scaleX(1)';
+          return;
         }
-        html += `</div>`;
-        return html;
+        const idx = Math.max(0, visible.indexOf(state.step));
+        const currentNum = String(idx + 1).padStart(2, '0');
+        const totalNum = String(visible.length).padStart(2, '0');
+        stepCounter.textContent = `${currentNum} / ${totalNum}`;
+        const ratio = visible.length > 1 ? idx / (visible.length - 1) : 1;
+        progressFill.style.transform = `scaleX(${Math.max(0.04, ratio)})`;
       }
 
-      function renderWordStatus(pane, role, text, showError = false) {
-        if (!pane) return 0;
-        const el = pane.querySelector(`[data-word-status="${role}"]`);
-        if (!el) return 0;
-        const count = countWords(text);
-        if (count >= 7) {
-          el.className = 'word-status valid';
-          el.innerHTML = `${SMALL_CHECK}<span>${count} ord · opfyldt</span>`;
-        } else {
-          const remaining = 7 - count;
-          el.className = (count > 0 || showError) ? 'word-status invalid' : 'word-status';
-          el.textContent = `${count} / 7 ord — skriv ${remaining} ord mere`;
-        }
-        return count;
+      function renderChoiceGrid(options, selectedSet, groupName) {
+        return `
+          <div class="choice-grid">
+            ${options.map(opt => {
+              const isSelected = selectedSet.has(opt);
+              return `
+                <button type="button" class="choice-btn ${isSelected ? 'selected' : ''}" data-toggle-group="${groupName}" data-value="${esc(opt)}" aria-pressed="${isSelected}">
+                  <span>${esc(opt)}</span>
+                  <span class="choice-indicator">${CHECK_ICON}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
       }
 
-      function showError(pane, message) {
-        const banner = pane.querySelector('[data-role="error"]');
-        if (!banner) return;
-        const textEl = banner.querySelector('[data-role="error-text"]');
-        if (textEl && message) textEl.textContent = message;
-        banner.classList.add('visible');
-      }
-
-      function clearError(pane) {
-        const banner = pane.querySelector('[data-role="error"]');
-        if (banner) banner.classList.remove('visible');
-      }
-
-      // =======================================================================
-      // STEP TEMPLATES (1 TO 18)
-      // =======================================================================
       function getStepHtml(step) {
         switch (step) {
           case 1:
             return `
-              <div class="kicker-row">${MOTIFS.beam}<span class="kicker-label">SAG-Show 2027 · Lysgruppen</span></div>
+              <div class="kicker-row">${MOTIFS.beam}<span class="kicker-label">SAG-Show 2027 · Lysplan</span></div>
               <h1 class="step-heading" tabindex="-1">Fortæl os om jeres intentioner</h1>
-              <p class="prose-block">Dette skema hjælper lysgruppen med at forstå jeres koreografi, stemning og fortælling, så vi kan løfte nummeret på scenen sammen med jer.</p>
+              <p class="prose-block">Velkommen til lys-planlægningsarket for jeres dans. Jo bedre vi forstår stemningen, energien og fortællingen i jeres nummer, jo stærkere et visuelt udtryk kan vi skabe sammen.</p>
               <div class="hairline-note">
-                At bestille bestemte lamper, farver eller effekter hjælper os sjældent særlig meget. Når I i stedet beskriver, hvad publikum skal mærke og opleve, kan vi arbejde som en kreativ medspiller og skabe et sammenhængende lysdesign på tværs af hele showet.
+                <strong>Et lille tip før I går i gang:</strong> Konkrete ønsker til bestemte lamper eller farver hjælper os sjældent så meget som at høre, <em>hvad publikum skal mærke og opleve</em>. Fortæl os om jeres kunstneriske intentioner — så oversætter vi dem til lys, der løfter både jeres dans og hele showet.
               </div>
-              <p class="prose-muted">Har I alligevel et helt konkret ønske til lyset, er der et særskilt trin til det til allersidst i skemaet.</p>
+              <p class="prose-muted">Har I alligevel et helt specifikt lysønske, får I naturligvis mulighed for at skrive det til sidst sammen med en kort begrundelse.</p>
               <div class="action-bar">
+                <span></span>
                 <div class="action-right">
-                  <span class="kbd-hint">Enter ↵</span>
-                  <button type="button" class="btn btn-primary" data-action="next">Se processen</button>
+                  <span class="kbd-hint">Tryk Enter</span>
+                  <button type="button" class="btn btn-primary" data-action="next">Kom i gang</button>
                 </div>
               </div>
             `;
 
           case 2:
             return `
-              <div class="kicker-row">${MOTIFS.steps}<span class="kicker-label">Forløbet</span></div>
-              <h1 class="step-heading" tabindex="-1">Sådan foregår resten af processen</h1>
+              <div class="kicker-row">${MOTIFS.process}<span class="kicker-label">Processen</span></div>
+              <h1 class="step-heading" tabindex="-1">Sådan foregår samarbejdet</h1>
+              <p class="step-lead">Her er et kort overblik over, hvad der sker fra I udfylder skemaet, til vi står på scenen.</p>
               <ol class="process-list">
                 <li class="process-item">
                   <span class="process-num">01</span>
                   <div>
-                    <h2 class="process-title">Spørgeskema (nu)</h2>
-                    <p class="process-desc">Udfyld senest [INDSÆT DEADLINE]. Det er helt okay, hvis ikke alt er låst endnu.</p>
+                    <p class="process-title">Spørgeskema (nu)</p>
+                    <p class="process-desc">I deler jeres stemning, energi og idéer. Det er helt okay, hvis ikke alle detaljer er 100 % låst endnu — svar på det, I ved.</p>
                   </div>
                 </li>
                 <li class="process-item">
                   <span class="process-num">02</span>
                   <div>
-                    <h2 class="process-title">Design og forprogrammering</h2>
-                    <p class="process-desc">Lysgruppen oversætter jeres intentioner til lysdesign og forprogrammerer showet.</p>
+                    <p class="process-title">Design & forprogrammering</p>
+                    <p class="process-desc">Lysgruppen bruger jeres input som kreativ medspiller og bygger et gennemført lysdesign, der binder hele showet sammen.</p>
                   </div>
                 </li>
                 <li class="process-item">
                   <span class="process-num">03</span>
                   <div>
-                    <h2 class="process-title">Sceneprøve</h2>
-                    <p class="process-desc">I prøver dansen på scenen. Lyset er ikke nødvendigvis helt færdigt til selve prøven, da det afhænger af hvordan demoer og tidsplanen forløber.</p>
+                    <p class="process-title">Sceneprøve</p>
+                    <p class="process-desc">Når vi kommer på scenen, ser vi dansen og lyset sammen i praksis. Det er dog ikke sikkert, at lyset er helt færdigt til selve prøven — det afhænger af hvordan det hele forløber med demoer og planlægningen.</p>
                   </div>
                 </li>
                 <li class="process-item">
                   <span class="process-num">04</span>
                   <div>
-                    <h2 class="process-title">Tilpasning og feedback</h2>
-                    <p class="process-desc">Efter prøven taler vi kort om, hvorvidt udtrykket rammer jeres intention, og justerer det, der giver mening.</p>
+                    <p class="process-title">Tilpasning & feedback</p>
+                    <p class="process-desc">Vi tager en kort snak efter prøven, så vi kan finjustere udtrykket og sikre, at det rammer jeres intention.</p>
                   </div>
                 </li>
               </ol>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
-                  <span class="kbd-hint">Enter ↵</span>
-                  <button type="button" class="btn btn-primary" data-action="next">Start planlægning</button>
+                  <button type="button" class="btn btn-primary" data-action="next">Forstået, næste</button>
                 </div>
               </div>
             `;
 
           case 3:
             return `
-              <div class="kicker-row">${MOTIFS.note}<span class="kicker-label">Grundoplysninger</span></div>
+              <div class="kicker-row">${MOTIFS.info}<span class="kicker-label">Om nummeret</span></div>
               <h1 class="step-heading" tabindex="-1">Om jer og dansen</h1>
-              <p class="step-lead">Start med navn på nummeret og hvem der står bag koreografien.</p>
+              <p class="step-lead">De grundlæggende oplysninger, så vi ved hvilket nummer vi planlægger til.</p>
               <div class="field">
-                <label class="field-label" for="f-danceName">Navn på dans eller sang<span class="req-mark">*</span></label>
-                <input id="f-danceName" data-field="danceName" class="input" type="text" placeholder="Fx sangtitel eller arbejdstitel" value="${esc(state.danceName)}" />
+                <label class="field-label" for="f-danceName">Navn på dans / sang<span class="req-mark">*</span></label>
+                <input id="f-danceName" data-field="danceName" class="input" type="text" placeholder="Fx Åbningsdans / Blinding Lights" value="${esc(state.danceName)}" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-choreographers">Navn på koreografer<span class="req-mark">*</span></label>
-                <input id="f-choreographers" data-field="choreographers" class="input" type="text" placeholder="Fx Anna, Sofie og Emil" value="${esc(state.choreographers)}" />
+                <input id="f-choreographers" data-field="choreographers" class="input" type="text" placeholder="Fulde navne på jer, der står for dansen" value="${esc(state.choreographers)}" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-dancerCount">Ca. antal dansere på scenen<span class="opt-mark">(valgfrit)</span></label>
                 <input id="f-dancerCount" data-field="dancerCount" class="input" type="text" inputmode="numeric" placeholder="Fx 12" value="${esc(state.dancerCount)}" />
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
-                  <span class="kbd-hint">Enter ↵</span>
                   <button type="button" class="btn btn-primary" data-action="next">Næste</button>
                 </div>
               </div>
@@ -1260,27 +1778,18 @@
           case 4:
             return `
               <div class="kicker-row">${MOTIFS.mood}<span class="kicker-label">Stemning</span></div>
-              <h1 class="step-heading" tabindex="-1">Hvilken stemning skal publikum sidde med</h1>
-              <p class="step-lead">Vælg gerne flere, hvis udtrykket skifter undervejs i nummeret.</p>
-              ${renderChoiceGrid([
-                'Storslået / episk',
-                'Intim / sårbar',
-                'Melankolsk / trist',
-                'Energisk / festlig',
-                'Aggressiv / intens',
-                'Mystisk / mørk',
-                'Legende / humoristisk',
-                'Romantisk / varm'
-              ], state.moods, 'moods', true)}
-              <div data-other-wrap="moods" class="other-wrap ${state.moods.has('Andet') ? 'open' : ''}">
-                <label class="field-label" for="f-moodOther">Beskriv jeres egen stemning</label>
-                <input id="f-moodOther" data-field="moodOther" class="input" type="text" placeholder="Skriv med egne ord" value="${esc(state.moodOther)}" />
+              <h1 class="step-heading" tabindex="-1">Hvad skal publikum mærke?</h1>
+              <p class="step-lead">Vælg gerne flere stemninger, hvis dansen udvikler sig undervejs.</p>
+              ${renderChoiceGrid(MOOD_OPTIONS, state.moods, 'moods')}
+              <div class="other-wrap ${state.moods.has('Andet') ? 'open' : ''}" data-other-for="moods">
+                <label class="field-label" for="f-moodOther">Beskriv selv stemningen</label>
+                <input id="f-moodOther" data-field="moodOther" class="input" type="text" placeholder="Fx klaustrofobisk, drømmende, kaotisk..." value="${esc(state.moodOther)}" />
               </div>
               <div class="field">
-                <label class="field-label" for="f-moodDetails">Uddyb gerne stemningen med et par ord<span class="opt-mark">(valgfrit)</span></label>
-                <textarea id="f-moodDetails" data-field="moodDetails" class="textarea" placeholder="Fx starter meget sårbart, men ender i ren vrede">${esc(state.moodDetails)}</textarea>
+                <label class="field-label" for="f-moodDetails">Vil I uddybe følelsen med et par ord?<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-moodDetails" data-field="moodDetails" class="textarea" placeholder="Fx starter meget sårbart og roligt, men ender i ren eksplosiv vrede.">${esc(state.moodDetails)}</textarea>
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1291,26 +1800,26 @@
 
           case 5:
             return `
-              <div class="kicker-row">${MOTIFS.compass}<span class="kicker-label">Fortælling</span></div>
-              <h1 class="step-heading" tabindex="-1">Har dansen et konkret miljø, et sted eller en fortælling</h1>
-              <p class="step-lead">Hvis der er en konkret verden eller historie i dansen, uddyber I den på næste trin.</p>
+              <div class="kicker-row">${MOTIFS.story}<span class="kicker-label">Fortælling</span></div>
+              <h1 class="step-heading" tabindex="-1">Har dansen et konkret miljø eller en fortælling?</h1>
+              <p class="step-lead">Nogle danse foregår et bestemt sted eller har en tydelig handling, mens andre er ren stemning og bevægelse.</p>
               <div class="branch-list">
-                <button type="button" class="branch-btn ${state.hasSetting === 'Ja' ? 'selected' : ''}" data-branch="hasSetting" data-val="Ja">
+                <button type="button" class="branch-btn ${state.hasSetting === 'Ja' ? 'selected' : ''}" data-branch="hasSetting" data-value="Ja" aria-pressed="${state.hasSetting === 'Ja'}">
                   <div>
                     <p class="branch-title">Ja, vi har et miljø eller en fortælling</p>
-                    <p class="branch-sub">Gå videre til kort beskrivelse og eventuelt moodboard.</p>
+                    <p class="branch-sub">Fx en fest der går over gevind, en øde gade om natten eller en indre konflikt.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
-                <button type="button" class="branch-btn ${state.hasSetting === 'Nej' ? 'selected' : ''}" data-branch="hasSetting" data-val="Nej">
+                <button type="button" class="branch-btn ${state.hasSetting === 'Nej' ? 'selected' : ''}" data-branch="hasSetting" data-value="Nej" aria-pressed="${state.hasSetting === 'Nej'}">
                   <div>
                     <p class="branch-title">Nej, det er ren abstrakt stemning</p>
-                    <p class="branch-sub">Spring videre til bevægelser og energi.</p>
+                    <p class="branch-sub">Vi springer videre til bevægelser og energi.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1321,17 +1830,18 @@
 
           case 6:
             return `
-              <div class="kicker-row">${MOTIFS.compass}<span class="kicker-label">Miljø og moodboard</span></div>
-              <h1 class="step-heading" tabindex="-1">Beskriv miljøet eller fortællingen</h1>
-              <p class="step-lead">Fortæl kort om stedet eller historien, så vi kan understøtte stemningen visuelt.</p>
+              <div class="kicker-row">${MOTIFS.story}<span class="kicker-label">Miljø & fortælling</span></div>
+              <h1 class="step-heading" tabindex="-1">Beskriv jeres univers</h1>
+              <p class="step-lead">Giv os et billede af stedet, tiden eller historien, I har haft i tankerne.</p>
               <div class="field">
-                <label class="field-label" for="f-settingDesc">Hvor foregår dansen, eller hvad handler den om</label>
-                <textarea id="f-settingDesc" data-field="settingDesc" class="textarea" placeholder="Fx en fest der går over gevind, en øde gade om natten, eller indre uro">${esc(state.settingDesc)}</textarea>
+                <label class="field-label" for="f-settingDesc">Miljø, sted eller fortælling<span class="req-mark">*</span></label>
+                <textarea id="f-settingDesc" data-field="settingDesc" class="textarea" placeholder="Beskriv kort hvad der sker i dansen, eller hvilket sted publikum skal føle sig i...">${esc(state.settingDesc)}</textarea>
               </div>
               <div class="field">
-                <label class="field-label" for="f-moodboardLink">Link til moodboard eller billeder<span class="opt-mark">(valgfrit)</span></label>
+                <label class="field-label" for="f-moodboardLink">Link til moodboard (Pinterest, Canva m.m.)<span class="opt-mark">(valgfrit)</span></label>
                 <input id="f-moodboardLink" data-field="moodboardLink" class="input" type="url" placeholder="https://..." value="${esc(state.moodboardLink)}" />
               </div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1342,22 +1852,15 @@
 
           case 7:
             return `
-              <div class="kicker-row">${MOTIFS.wave}<span class="kicker-label">Koreografi</span></div>
-              <h1 class="step-heading" tabindex="-1">Hvordan opleves bevægelserne og energien</h1>
-              <p class="step-lead">Vælg alt, der passer på det fysiske udtryk i dansen.</p>
-              ${renderChoiceGrid([
-                'Bløde og flydende',
-                'Skarpe og præcise',
-                'Hurtige og eksplosive',
-                'Langsomme og tunge',
-                'Kaotiske / vilde',
-                'Store kontraster (skifter meget undervejs)'
-              ], state.movements, 'movements', true)}
-              <div data-other-wrap="movements" class="other-wrap ${state.movements.has('Andet') ? 'open' : ''}">
-                <label class="field-label" for="f-movementOther">Beskriv bevægelserne med egne ord</label>
-                <input id="f-movementOther" data-field="movementOther" class="input" type="text" placeholder="Fx rykvise eller meget synkrone" value="${esc(state.movementOther)}" />
+              <div class="kicker-row">${MOTIFS.motion}<span class="kicker-label">Dynamik</span></div>
+              <h1 class="step-heading" tabindex="-1">Bevægelser og energi</h1>
+              <p class="step-lead">Hvordan vil I beskrive det fysiske udtryk i dansen? Vælg alt, der passer.</p>
+              ${renderChoiceGrid(MOVEMENT_OPTIONS, state.movements, 'movements')}
+              <div class="other-wrap ${state.movements.has('Andet') ? 'open' : ''}" data-other-for="movements">
+                <label class="field-label" for="f-movementOther">Beskriv selv bevægelserne</label>
+                <input id="f-movementOther" data-field="movementOther" class="input" type="text" placeholder="Fx robot-agtige, synkrone, rytmiske..." value="${esc(state.movementOther)}" />
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1368,11 +1871,11 @@
 
           case 8:
             return `
-              <div class="kicker-row">${MOTIFS.tempo}<span class="kicker-label">Musik og timing</span></div>
-              <h1 class="step-heading" tabindex="-1">Markeringer og vendepunkter i musikken</h1>
-              <p class="step-lead">Tilføj gerne tidskoder eller dele af sangen, hvor dansen følger musikken helt tæt. Dette trin er valgfrit.</p>
+              <div class="kicker-row">${MOTIFS.music}<span class="kicker-label">Musik & timing</span></div>
+              <h1 class="step-heading" tabindex="-1">Vigtige markeringer i musikken</h1>
+              <p class="step-lead">Er der steder, hvor dansen følger musikken helt tæt — fx et tungt beat-drop, et pludseligt freeze eller et stort skift i energi? (Valgfrit)</p>
               <div data-role="cueList" class="cue-list"></div>
-              <button type="button" class="add-row-btn" data-action="add-cue">+ Tilføj markering</button>
+              <button type="button" class="add-row-btn" data-action="addCue">+ Tilføj markering</button>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1383,12 +1886,12 @@
 
           case 9:
             return `
-              <div class="kicker-row">${MOTIFS.media}<span class="kicker-label">Referencer</span></div>
-              <h1 class="step-heading" tabindex="-1">Referencer til energi eller æstetik</h1>
-              <p class="step-lead">Del gerne links til musikvideoer, musicals eller filmscener, der fanger den stemning I går efter. Dette trin er valgfrit.</p>
+              <div class="kicker-row">${MOTIFS.ref}<span class="kicker-label">Inspiration</span></div>
+              <h1 class="step-heading" tabindex="-1">Referencer og forbilleder</h1>
+              <p class="step-lead">Har I set musikvideoer, filmscener, musicals eller shows, der rammer den energi eller æstetik, I går efter?</p>
               <div class="field">
-                <label class="field-label" for="f-references">Links til referencer<span class="opt-mark">(valgfrit)</span></label>
-                <textarea id="f-references" data-field="references" class="textarea" placeholder="Indsæt gerne ét link pr. linje">${esc(state.references)}</textarea>
+                <label class="field-label" for="f-references">Links eller beskrivelser<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-references" data-field="references" class="textarea" placeholder="Indsæt gerne YouTube-links eller skriv navnet på en scene/optræden...">${esc(state.references)}</textarea>
               </div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
@@ -1401,25 +1904,25 @@
           case 10:
             return `
               <div class="kicker-row">${MOTIFS.stage}<span class="kicker-label">Scenefokus</span></div>
-              <h1 class="step-heading" tabindex="-1">Er der bestemte soloer eller positioner, publikum skal fokusere på</h1>
-              <p class="step-lead">Det er helt okay, hvis placeringerne ikke er fastlagt endnu. Vi finjusterer altid på scenen.</p>
+              <h1 class="step-heading" tabindex="-1">Skal publikums fokus rettes mod bestemte steder?</h1>
+              <p class="step-lead">Det kan være en solo, en særlig startposition eller steder på scenen, I bruger ekstra meget. Det er helt okay, hvis det ikke er fastlagt endnu.</p>
               <div class="branch-list">
-                <button type="button" class="branch-btn ${state.hasFocus === 'Ja' ? 'selected' : ''}" data-branch="hasFocus" data-val="Ja">
+                <button type="button" class="branch-btn ${state.hasFocus === 'Ja' ? 'selected' : ''}" data-branch="hasFocus" data-value="Ja" aria-pressed="${state.hasFocus === 'Ja'}">
                   <div>
-                    <p class="branch-title">Ja, vi vil gerne markere steder på scenen</p>
-                    <p class="branch-sub">Åbner det interaktive scenekort på næste trin.</p>
+                    <p class="branch-title">Ja, vi har bestemte soloer eller positioner</p>
+                    <p class="branch-sub">Markér områder på scenekortet og fortæl os hvor og hvornår.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
-                <button type="button" class="branch-btn ${state.hasFocus === 'Nej' ? 'selected' : ''}" data-branch="hasFocus" data-val="Nej">
+                <button type="button" class="branch-btn ${state.hasFocus === 'Nej' ? 'selected' : ''}" data-branch="hasFocus" data-value="Nej" aria-pressed="${state.hasFocus === 'Nej'}">
                   <div>
-                    <p class="branch-title">Nej, eller ikke fastlagt endnu</p>
-                    <p class="branch-sub">Spring videre til rekvisitter og kostumer.</p>
+                    <p class="branch-title">Nej / ikke fastlagt endnu</p>
+                    <p class="branch-sub">Vi tager det løbende, når vi står på scenen.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1428,46 +1931,33 @@
               </div>
             `;
 
-          case 11: {
-            const zones = [
-              'Bag venstre', 'Bag midt', 'Bag højre',
-              'Midt venstre', 'Centrum', 'Midt højre',
-              'Foran venstre', 'Foran midt', 'Foran højre'
-            ];
-            const cellsHtml = zones.map(z => {
-              const isSel = state.stageZones.has(z);
-              return `
-                <button type="button" class="stage-cell ${isSel ? 'selected' : ''}" data-zone="${z}" aria-pressed="${isSel}">
-                  <span>${z}</span>
-                  <span class="stage-cell-check">${SMALL_CHECK}</span>
-                </button>
-              `;
-            }).join('');
-
+          case 11:
             return `
               <div class="kicker-row">${MOTIFS.stage}<span class="kicker-label">Scenekort</span></div>
-              <h1 class="step-heading" tabindex="-1">Hvor på scenen sker det vigtige</h1>
-              <p class="step-lead">Klik på de felter på scenen, hvor danserne opholder sig mest, eller hvor der er soloer.</p>
+              <h1 class="step-heading" tabindex="-1">Brug af scenen og fokus</h1>
+              <p class="step-lead">Klik på de områder af scenen, hvor de vigtigste øjeblikke eller soloer foregår.</p>
               <div class="stage-diagram">
-                <div class="stage-edge-label">BAGSCENE</div>
-                <div class="stage-grid">${cellsHtml}</div>
-                <div class="stage-audience-line">
-                  <div class="stage-edge-label">PUBLIKUM / FORKANT</div>
+                <div class="stage-edge-label">Bagscene</div>
+                <div class="stage-grid">
+                  ${STAGE_ZONES.map(zone => {
+                    const isSel = state.stageZones.has(zone);
+                    return `
+                      <button type="button" class="stage-cell ${isSel ? 'selected' : ''}" data-stage-zone="${esc(zone)}" aria-pressed="${isSel}">
+                        <span>${esc(zone)}</span>
+                        <span class="stage-cell-check">${CHECK_ICON}</span>
+                      </button>
+                    `;
+                  }).join('')}
                 </div>
+                <div class="stage-edge-label stage-audience-line">Publikum</div>
               </div>
               <div class="field">
-                <span class="field-label">Generel brug af scenen<span class="opt-mark">(valgfrit)</span></span>
-                ${renderChoiceGrid([
-                  'Langt fremme',
-                  'Midt på scenen',
-                  'På bagscenen',
-                  'Spredt over hele gulvet',
-                  'Tæt formation'
-                ], state.stageUsage, 'stageUsage', false)}
+                <span class="field-label">Hvor opholder danserne sig generelt mest?<span class="opt-mark">(valgfrit)</span></span>
+                ${renderChoiceGrid(STAGE_USAGE_OPTIONS, state.stageUsage, 'stageUsage')}
               </div>
               <div class="field">
-                <label class="field-label" for="f-soloDetails">Beskriv kort soloer, positioner og hvornår i sangen de sker</label>
-                <textarea id="f-soloDetails" data-field="soloDetails" class="textarea" placeholder="Fx solo i Foran midt i introen fra 00:00 til 00:25">${esc(state.soloDetails)}</textarea>
+                <label class="field-label" for="f-soloDetails">Hvilke soloer eller positioner skal fremhæves — og hvornår?<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-soloDetails" data-field="soloDetails" class="textarea" placeholder="Fx 0:45 — solist står helt fremme i midten, resten sidder på gulvet bagved.">${esc(state.soloDetails)}</textarea>
               </div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
@@ -1476,30 +1966,29 @@
                 </div>
               </div>
             `;
-          }
 
           case 12:
             return `
-              <div class="kicker-row">${MOTIFS.prop}<span class="kicker-label">Praktisk</span></div>
-              <h1 class="step-heading" tabindex="-1">Bruger I rekvisitter eller særlige kostumer</h1>
-              <p class="step-lead">Materialer, farver og genstande på scenen påvirker, hvordan lyset rammer danserne.</p>
+              <div class="kicker-row">${MOTIFS.props}<span class="kicker-label">Praktisk</span></div>
+              <h1 class="step-heading" tabindex="-1">Rekvisitter eller særlige kostumer?</h1>
+              <p class="step-lead">Meget mørkt eller hvidt tøj, glimmer, spejle og større genstande har stor betydning for, hvordan lyset opfører sig på scenen.</p>
               <div class="branch-list">
-                <button type="button" class="branch-btn ${state.hasProps === 'Ja' ? 'selected' : ''}" data-branch="hasProps" data-val="Ja">
+                <button type="button" class="branch-btn ${state.hasProps === 'Ja' ? 'selected' : ''}" data-branch="hasProps" data-value="Ja" aria-pressed="${state.hasProps === 'Ja'}">
                   <div>
-                    <p class="branch-title">Ja, der er ting lysgruppen bør kende til</p>
-                    <p class="branch-sub">Vælg materialer eller rekvisitter på næste trin.</p>
+                    <p class="branch-title">Ja, vi har noget lysgruppen bør kende til</p>
+                    <p class="branch-sub">Kostumer, materialer eller rekvisitter på scenen.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
-                <button type="button" class="branch-btn ${state.hasProps === 'Nej' ? 'selected' : ''}" data-branch="hasProps" data-val="Nej">
+                <button type="button" class="branch-btn ${state.hasProps === 'Nej' ? 'selected' : ''}" data-branch="hasProps" data-value="Nej" aria-pressed="${state.hasProps === 'Nej'}">
                   <div>
-                    <p class="branch-title">Nej, intet særligt</p>
-                    <p class="branch-sub">Spring videre til næste trin.</p>
+                    <p class="branch-title">Nej / ikke noget særligt endnu</p>
+                    <p class="branch-sub">Vi går videre til næste trin.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1510,23 +1999,17 @@
 
           case 13:
             return `
-              <div class="kicker-row">${MOTIFS.prop}<span class="kicker-label">Kostumer og rekvisitter</span></div>
-              <h1 class="step-heading" tabindex="-1">Hvad bør lysgruppen vide om kostumer og rekvisitter</h1>
-              <p class="step-lead">Vælg alt, der er relevant for jeres nummer.</p>
-              ${renderChoiceGrid([
-                'Meget mørkt / sort tøj',
-                'Meget lyst / hvidt tøj',
-                'Glimmer, spejle eller reflekterende materialer',
-                'Store rekvisitter (stole, borde, kulisser)',
-                'Håndholdte rekvisitter'
-              ], state.props, 'props', true)}
-              <div data-other-wrap="props" class="other-wrap ${state.props.has('Andet') ? 'open' : ''}">
+              <div class="kicker-row">${MOTIFS.props}<span class="kicker-label">Rekvisitter & kostumer</span></div>
+              <h1 class="step-heading" tabindex="-1">Hvad skal vi tage højde for?</h1>
+              <p class="step-lead">Vælg det der gælder for jeres nummer.</p>
+              ${renderChoiceGrid(PROPS_OPTIONS, state.props, 'props')}
+              <div class="other-wrap ${state.props.has('Andet') ? 'open' : ''}" data-other-for="props">
                 <label class="field-label" for="f-propsOther">Andet om kostumer eller rekvisitter</label>
-                <input id="f-propsOther" data-field="propsOther" class="input" type="text" placeholder="Beskriv kort" value="${esc(state.propsOther)}" />
+                <input id="f-propsOther" data-field="propsOther" class="input" type="text" placeholder="Beskriv kort..." value="${esc(state.propsOther)}" />
               </div>
               <div class="field">
-                <label class="field-label" for="f-propsDetails">Uddyb kort, hvis der er noget særligt vi skal tage højde for<span class="opt-mark">(valgfrit)</span></label>
-                <textarea id="f-propsDetails" data-field="propsDetails" class="textarea" placeholder="Fx hvis en rekvisit først bæres ind midt i nummeret">${esc(state.propsDetails)}</textarea>
+                <label class="field-label" for="f-propsDetails">Uddyb kort, hvis der er noget vigtigt at vide<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-propsDetails" data-field="propsDetails" class="textarea" placeholder="Fx alle danser i helt sort tøj med hvide masker...">${esc(state.propsDetails)}</textarea>
               </div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
@@ -1539,25 +2022,25 @@
           case 14:
             return `
               <div class="kicker-row">${MOTIFS.wish}<span class="kicker-label">Specifikke ønsker</span></div>
-              <h1 class="step-heading" tabindex="-1">Har I et mere specifikt ønske til lyset</h1>
-              <p class="step-lead">Vi anbefaler at lade lysgruppen oversætte jeres intentioner, men hvis en bestemt idé er vigtig for jeres koreografi, kan I tilføje den her med en kort begrundelse.</p>
+              <h1 class="step-heading" tabindex="-1">Har I et helt specifikt lysønske?</h1>
+              <p class="step-lead">For de fleste numre er jeres intentioner rigeligt — og giver os frihed til at skabe det stærkeste udtryk. Men har I en konkret idé, I brænder for, kan I skrive den her.</p>
               <div class="branch-list">
-                <button type="button" class="branch-btn ${state.hasSpecificWish === 'Nej' ? 'selected' : ''}" data-branch="hasSpecificWish" data-val="Nej">
+                <button type="button" class="branch-btn ${state.hasSpecificWish === 'Nej' ? 'selected' : ''}" data-branch="hasSpecificWish" data-value="Nej" aria-pressed="${state.hasSpecificWish === 'Nej'}">
                   <div>
-                    <p class="branch-title">Nej, vi stoler på lysgruppen</p>
-                    <p class="branch-sub">Gå videre til billeder, videoer og afslutning.</p>
+                    <p class="branch-title">Nej, vi lader lysgruppen arbejde ud fra vores intentioner</p>
+                    <p class="branch-sub">Anbefalet — giver lysgruppen bedst mulighed for at løfte helheden.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
-                <button type="button" class="branch-btn ${state.hasSpecificWish === 'Ja' ? 'selected' : ''}" data-branch="hasSpecificWish" data-val="Ja">
+                <button type="button" class="branch-btn ${state.hasSpecificWish === 'Ja' ? 'selected' : ''}" data-branch="hasSpecificWish" data-value="Ja" aria-pressed="${state.hasSpecificWish === 'Ja'}">
                   <div>
-                    <p class="branch-title">Ja, vi har et specifikt ønske</p>
-                    <p class="branch-sub">Kræver begrundelse og beskrivelse af effekten på næste trin.</p>
+                    <p class="branch-title">Ja, vi har et konkret ønske</p>
+                    <p class="branch-sub">Kræver en kort begrundelse og hvad det skal gøre for dansen og publikum.</p>
                   </div>
                   <span class="choice-indicator">${CHECK_ICON}</span>
                 </button>
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1566,26 +2049,28 @@
               </div>
             `;
 
-          case 15:
+          case 15: {
+            const reasonWords = countWords(state.wishReason);
+            const effectWords = countWords(state.wishEffect);
             return `
               <div class="kicker-row">${MOTIFS.wish}<span class="kicker-label">Begrundet ønske</span></div>
-              <h1 class="step-heading" tabindex="-1">Beskriv jeres specifikke lysønske</h1>
-              <p class="step-lead">Udfyld alle tre felter, så vi forstår tanken bag ønsket. Både begrundelsen og effekten kræver mindst 7 ord.</p>
+              <h1 class="step-heading" tabindex="-1">Beskriv og begrund jeres ønske</h1>
+              <p class="step-lead">For at vi kan bruge et konkret ønske bedst muligt — eller finde en endnu stærkere løsning — skal begge felter nedenfor udfyldes med <strong>mere end 6 ord (mindst 7 ord)</strong>.</p>
               <div class="field">
-                <label class="field-label" for="f-specificWish">Hvad er ønsket<span class="req-mark">*</span></label>
-                <textarea id="f-specificWish" data-field="specificWish" class="textarea" style="min-height:76px;" placeholder="Fx et pludseligt mørklagt øjeblik midt i broen">${esc(state.specificWish)}</textarea>
+                <label class="field-label" for="f-specificWish">Hvad er jeres specifikke ønske?<span class="req-mark">*</span></label>
+                <textarea id="f-specificWish" data-field="specificWish" class="textarea" placeholder="Beskriv kort det konkrete udtryk eller øjeblik, I har tænkt på...">${esc(state.specificWish)}</textarea>
               </div>
               <div class="field">
-                <label class="field-label" for="f-wishReason">Begrundelse — hvorfor er dette vigtigt for nummeret<span class="req-mark">*</span></label>
-                <textarea id="f-wishReason" data-field="wishReason" class="textarea" placeholder="Forklar med mindst 7 ord, hvorfor netop dette er vigtigt for koreografien">${esc(state.wishReason)}</textarea>
-                <div data-word-status="reason" class="word-status" aria-live="polite"></div>
+                <label class="field-label" for="f-wishReason">Hvorfor ønsker I netop dette? (Begrundelse)<span class="req-mark">*</span></label>
+                <textarea id="f-wishReason" data-field="wishReason" class="textarea" placeholder="Forklar tanken bag ønsket, og hvorfor det passer til koreografien...">${esc(state.wishReason)}</textarea>
+                <div class="word-status ${reasonWords >= 7 ? 'valid' : ''}" data-word-status="wishReason">${reasonWords >= 7 ? '✓ ' : ''}${reasonWords} / 7 ord minimum</div>
               </div>
               <div class="field">
-                <label class="field-label" for="f-wishEffect">Hvad det skal gøre ved dansen og publikum<span class="req-mark">*</span></label>
-                <textarea id="f-wishEffect" data-field="wishEffect" class="textarea" placeholder="Beskriv med mindst 7 ord, hvad publikum skal mærke, og hvordan det påvirker dansen">${esc(state.wishEffect)}</textarea>
-                <div data-word-status="effect" class="word-status" aria-live="polite"></div>
+                <label class="field-label" for="f-wishEffect">Hvad skal det gøre ved dansen og publikum?<span class="req-mark">*</span></label>
+                <textarea id="f-wishEffect" data-field="wishEffect" class="textarea" placeholder="Beskriv den følelse, reaktion eller effekt det skal skabe i salen...">${esc(state.wishEffect)}</textarea>
+                <div class="word-status ${effectWords >= 7 ? 'valid' : ''}" data-word-status="wishEffect">${effectWords >= 7 ? '✓ ' : ''}${effectWords} / 7 ord minimum</div>
               </div>
-              <div data-role="error" class="error-banner" aria-live="polite">${ALERT_ICON}<span data-role="error-text"></span></div>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
@@ -1593,17 +2078,18 @@
                 </div>
               </div>
             `;
+          }
 
           case 16:
             return `
               <div class="kicker-row">${MOTIFS.media}<span class="kicker-label">Billeder og video</span></div>
               <h1 class="step-heading" tabindex="-1">Billeder, skitser eller videoer</h1>
-              <p class="step-lead">Upload gerne billeder eller korte prøveklip. Filer under 4 MB sendes automatisk med til lysgruppens Google Drev. Til større videoer kan I indsætte et link nedenfor.</p>
+              <p class="step-lead">Upload gerne billeder eller korte prøveklip direkte her. Til meget store videofiler kan I også indsætte et link nedenfor.</p>
               <div class="field">
                 <span class="field-label">Upload filer<span class="opt-mark">(valgfrit)</span></span>
                 <button type="button" data-role="dropzone" class="dropzone">
                   <p class="dropzone-title">Træk filer hertil, eller klik for at vælge</p>
-                  <p class="dropzone-sub">Billeder og korte videoer (op til 4 MB sendes direkte med).</p>
+                  <p class="dropzone-sub">Billeder og korte videoer (JPG, PNG, MP4, MOV).</p>
                 </button>
                 <input data-role="fileInput" type="file" accept="image/*,video/*" multiple style="display:none;" />
                 <div data-role="mediaGrid" class="media-grid"></div>
@@ -1622,396 +2108,405 @@
 
           case 17:
             return `
-              <div class="kicker-row">${MOTIFS.send}<span class="kicker-label">Afslutning</span></div>
-              <h1 class="step-heading" tabindex="-1">Er der andet, vi bør vide</h1>
+              <div class="kicker-row">${MOTIFS.note}<span class="kicker-label">Afslutning</span></div>
+              <h1 class="step-heading" tabindex="-1">Er der andet, vi bør vide?</h1>
+              <p class="step-lead">Skriv gerne løst om spørgsmål, praktiske detaljer eller tanker, der ikke passede ind i de andre felter.</p>
               <div class="field">
-                <label class="field-label" for="f-otherNotes">Spørgsmål eller øvrige bemærkninger<span class="opt-mark">(valgfrit)</span></label>
-                <textarea id="f-otherNotes" data-field="otherNotes" class="textarea" placeholder="Skriv her, hvis der er andet lysgruppen bør være opmærksom på">${esc(state.otherNotes)}</textarea>
+                <label class="field-label" for="f-otherNotes">Øvrige bemærkninger eller spørgsmål<span class="opt-mark">(valgfrit)</span></label>
+                <textarea id="f-otherNotes" data-field="otherNotes" class="textarea" placeholder="Har I spørgsmål undervejs, er I også altid velkomne til at skrive til Lyskoordi på Lectio.">${esc(state.otherNotes)}</textarea>
               </div>
-              <p class="prose-muted">Har I spørgsmål undervejs, kan I altid skrive til Lyskoordi på Lectio.</p>
+              <div class="error-banner" data-role="error" role="alert"></div>
               <div class="action-bar">
                 <button type="button" class="btn btn-secondary" data-action="prev">Tilbage</button>
                 <div class="action-right">
-                  <button type="button" class="btn btn-primary" data-action="submit">Send lysplan</button>
+                  <button type="button" class="btn btn-primary" data-action="submit">Send svar</button>
                 </div>
               </div>
             `;
 
           case 18:
-            return buildReceiptHtml();
-        }
-        return '';
-      }
+            return `
+              <div class="kicker-row">${MOTIFS.done}<span class="kicker-label">Modtaget</span></div>
+              <h1 class="step-heading" tabindex="-1">Tak for jeres input</h1>
+              <p class="step-lead">Jeres lys-planlægningsark er nu sendt til lysgruppen. Her er en kort opsummering af jeres svar.</p>
+              <div class="summary-list">${buildSummaryHtml()}</div>
+              <div class="receipt-actions">
+                <button type="button" class="btn btn-secondary" data-action="copySummary">Kopiér opsummering</button>
+                <button type="button" class="btn btn-primary" data-action="restart">Udfyld for en ny dans</button>
+              </div>
+            `;
 
-      // =======================================================================
-      // SEQUENTIAL, ZERO-OVERLAP TRANSITION ENGINE (SINGLE PANE IN DOM)
-      // =======================================================================
-      function updateHeaderProgress(step) {
-        const path = getActivePath();
-        const index = path.indexOf(step);
-        const totalVisible = path.length - 1; // Exclude receipt from denominator
-
-        if (step === 18) {
-          stepCounter.textContent = 'Fuldført';
-          progressFill.style.transform = 'scaleX(1)';
-        } else {
-          stepCounter.textContent = `${pad2(index + 1)} / ${pad2(totalVisible)}`;
-          const ratio = Math.max(0, Math.min(1, (index + 1) / totalVisible));
-          progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+          default:
+            return '';
         }
       }
 
-      function mountFreshPane(step, startOffsetX = 0, startOpacity = 1) {
+      function saveInputs() {
+        const pane = stepContainer.querySelector('.step-pane');
+        if (!pane) return;
+        pane.querySelectorAll('[data-field]').forEach(el => {
+          const key = el.dataset.field;
+          state[key] = el.value.trim();
+        });
+        if (state.step === 8) {
+          const rows = Array.from(pane.querySelectorAll('[data-cue-index]'));
+          if (rows.length) {
+            state.cues = rows.map(row => ({
+              time: (row.querySelector('[data-cue-part="time"]')?.value || '').trim(),
+              desc: (row.querySelector('[data-cue-part="desc"]')?.value || '').trim()
+            }));
+          }
+        }
+      }
+
+      function showError(msg) {
+        const banner = stepContainer.querySelector('[data-role="error"]');
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.classList.add('visible');
+      }
+
+      function clearError() {
+        const banner = stepContainer.querySelector('[data-role="error"]');
+        if (!banner) return;
+        banner.textContent = '';
+        banner.classList.remove('visible');
+      }
+
+      function validateStep() {
+        clearError();
+        switch (state.step) {
+          case 3:
+            if (!state.danceName) {
+              showError('Indtast venligst navnet på dansen eller sangen.');
+              return false;
+            }
+            if (!state.choreographers) {
+              showError('Indtast venligst navnene på koreograferne.');
+              return false;
+            }
+            return true;
+          case 4:
+            if (state.moods.size === 0) {
+              showError('Vælg mindst én stemning, der passer til dansen.');
+              return false;
+            }
+            if (state.moods.has('Andet') && !state.moodOther) {
+              showError('Udfyld venligst feltet for "Andet", når du har valgt det.');
+              return false;
+            }
+            return true;
+          case 5:
+            if (!state.hasSetting) {
+              showError('Vælg venligst om dansen har et miljø/en fortælling.');
+              return false;
+            }
+            return true;
+          case 6:
+            if (!state.settingDesc) {
+              showError('Beskriv venligst miljøet, stedet eller fortællingen i dansen.');
+              return false;
+            }
+            return true;
+          case 7:
+            if (state.movements.size === 0) {
+              showError('Vælg mindst én beskrivelse af bevægelserne og energien.');
+              return false;
+            }
+            if (state.movements.has('Andet') && !state.movementOther) {
+              showError('Udfyld venligst feltet for "Andet" under bevægelser.');
+              return false;
+            }
+            return true;
+          case 10:
+            if (!state.hasFocus) {
+              showError('Vælg venligst om der er bestemte soloer eller positioner.');
+              return false;
+            }
+            return true;
+          case 12:
+            if (!state.hasProps) {
+              showError('Vælg venligst om I bruger rekvisitter eller særlige kostumer.');
+              return false;
+            }
+            return true;
+          case 14:
+            if (!state.hasSpecificWish) {
+              showError('Vælg venligst om I har et specifikt lysønske.');
+              return false;
+            }
+            return true;
+          case 15: {
+            if (!state.specificWish) {
+              showError('Beskriv venligst hvad jeres specifikke ønske går ud på.');
+              return false;
+            }
+            const rCount = countWords(state.wishReason);
+            const eCount = countWords(state.wishEffect);
+            if (rCount < 7 || eCount < 7) {
+              const rStatus = stepContainer.querySelector('[data-word-status="wishReason"]');
+              const eStatus = stepContainer.querySelector('[data-word-status="wishEffect"]');
+              if (rStatus && rCount < 7) rStatus.classList.add('invalid');
+              if (eStatus && eCount < 7) eStatus.classList.add('invalid');
+              showError('Både begrundelsen og effekten for dansen og publikum skal indeholde mindst 7 ord (mere end 6 ord).');
+              return false;
+            }
+            return true;
+          }
+          default:
+            return true;
+        }
+      }
+
+      function goNext() {
+        if (isTransitioning) return;
+        saveInputs();
+        if (!validateStep()) return;
+        const visible = getVisibleSteps();
+        const idx = visible.indexOf(state.step);
+        if (idx >= 0 && idx < visible.length - 1) {
+          state.step = visible[idx + 1];
+          renderStep('next');
+        }
+      }
+
+      function goPrev() {
+        if (isTransitioning) return;
+        saveInputs();
+        const visible = getVisibleSteps();
+        const idx = visible.indexOf(state.step);
+        if (idx > 0) {
+          state.step = visible[idx - 1];
+          renderStep('prev');
+        }
+      }
+
+      function renderCues(pane) {
+        const list = pane.querySelector('[data-role="cueList"]');
+        if (!list) return;
+        if (!state.cues.length) state.cues = [{ time: '', desc: '' }];
+        list.innerHTML = state.cues.map((cue, idx) => `
+          <div class="cue-row" data-cue-index="${idx}">
+            <input class="input input-mono" type="text" data-cue-part="time" placeholder="Fx 0:42 / Omkvæd" value="${esc(cue.time)}" aria-label="Tidspunkt eller sted i sangen" />
+            <input class="input cue-desc" type="text" data-cue-part="desc" placeholder="Hvad sker der i dansen?" value="${esc(cue.desc)}" aria-label="Beskrivelse af markering" />
+            <button type="button" class="icon-btn cue-remove" data-remove-cue="${idx}" aria-label="Fjern markering">✕</button>
+          </div>
+        `).join('');
+      }
+
+      function updateWordCounter(pane, fieldName, value) {
+        const el = pane.querySelector(`[data-word-status="${fieldName}"]`);
+        if (!el) return;
+        const count = countWords(value);
+        el.textContent = `${count >= 7 ? '✓ ' : ''}${count} / 7 ord minimum`;
+        el.classList.toggle('valid', count >= 7);
+        if (count >= 7) el.classList.remove('invalid');
+      }
+
+      function bindStepEvents(pane) {
+        if (state.step === 8) renderCues(pane);
+        if (state.step === 16) renderMediaGrid(pane);
+
+        pane.addEventListener('click', (e) => {
+          const actionBtn = e.target.closest('[data-action]');
+          if (actionBtn) {
+            const act = actionBtn.dataset.action;
+            if (act === 'next') goNext();
+            else if (act === 'prev') goPrev();
+            else if (act === 'submit') handleSubmit(actionBtn);
+            else if (act === 'addCue') {
+              saveInputs();
+              state.cues.push({ time: '', desc: '' });
+              renderCues(pane);
+            } else if (act === 'copySummary') {
+              copySummaryToClipboard(actionBtn);
+            } else if (act === 'restart') {
+              state = createInitialState();
+              renderStep('next');
+            }
+            return;
+          }
+
+          const toggleBtn = e.target.closest('[data-toggle-group]');
+          if (toggleBtn) {
+            const group = toggleBtn.dataset.toggleGroup;
+            const val = toggleBtn.dataset.value;
+            const set = state[group];
+            if (set.has(val)) set.delete(val);
+            else set.add(val);
+            const isSelected = set.has(val);
+            toggleBtn.classList.toggle('selected', isSelected);
+            toggleBtn.setAttribute('aria-pressed', String(isSelected));
+            const otherWrap = pane.querySelector(`[data-other-for="${group}"]`);
+            if (otherWrap) {
+              otherWrap.classList.toggle('open', set.has('Andet'));
+              if (val === 'Andet' && isSelected) {
+                const inp = otherWrap.querySelector('input');
+                if (inp) setTimeout(() => inp.focus(), 40);
+              }
+            }
+            clearError();
+            return;
+          }
+
+          const branchBtn = e.target.closest('[data-branch]');
+          if (branchBtn) {
+            const key = branchBtn.dataset.branch;
+            const val = branchBtn.dataset.value;
+            state[key] = val;
+            pane.querySelectorAll(`[data-branch="${key}"]`).forEach(b => {
+              const sel = b.dataset.value === val;
+              b.classList.toggle('selected', sel);
+              b.setAttribute('aria-pressed', String(sel));
+            });
+            clearError();
+            updateHeader();
+            return;
+          }
+
+          const zoneBtn = e.target.closest('[data-stage-zone]');
+          if (zoneBtn) {
+            const z = zoneBtn.dataset.stageZone;
+            if (state.stageZones.has(z)) state.stageZones.delete(z);
+            else state.stageZones.add(z);
+            const isSel = state.stageZones.has(z);
+            zoneBtn.classList.toggle('selected', isSel);
+            zoneBtn.setAttribute('aria-pressed', String(isSel));
+            return;
+          }
+
+          const removeCueBtn = e.target.closest('[data-remove-cue]');
+          if (removeCueBtn) {
+            saveInputs();
+            const idx = Number(removeCueBtn.dataset.removeCue);
+            state.cues.splice(idx, 1);
+            if (!state.cues.length) state.cues.push({ time: '', desc: '' });
+            renderCues(pane);
+            return;
+          }
+
+          const removeFileBtn = e.target.closest('[data-remove-file]');
+          if (removeFileBtn) {
+            const fid = removeFileBtn.dataset.removeFile;
+            const target = state.files.find(f => f.id === fid);
+            if (target && target.url) URL.revokeObjectURL(target.url);
+            state.files = state.files.filter(f => f.id !== fid);
+            renderMediaGrid(pane);
+            return;
+          }
+
+          const dropzone = e.target.closest('[data-role="dropzone"]');
+          if (dropzone) {
+            const fileInput = pane.querySelector('[data-role="fileInput"]');
+            if (fileInput) fileInput.click();
+          }
+        });
+
+        pane.addEventListener('input', (e) => {
+          const target = e.target;
+          if (target.dataset.field === 'wishReason' || target.dataset.field === 'wishEffect') {
+            updateWordCounter(pane, target.dataset.field, target.value);
+          }
+          clearError();
+        });
+
+        pane.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
+            e.preventDefault();
+            if (state.step === 17) {
+              const submitBtn = pane.querySelector('[data-action="submit"]');
+              if (submitBtn) handleSubmit(submitBtn);
+            } else {
+              goNext();
+            }
+          }
+        });
+
+        const fileInput = pane.querySelector('[data-role="fileInput"]');
+        if (fileInput) {
+          fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) {
+              addFiles(e.target.files, pane);
+              e.target.value = '';
+            }
+          });
+        }
+
+        const dropzone = pane.querySelector('[data-role="dropzone"]');
+        if (dropzone) {
+          ['dragenter', 'dragover'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+              e.preventDefault();
+              dropzone.classList.add('dragover');
+            });
+          });
+          ['dragleave', 'drop'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+              e.preventDefault();
+              dropzone.classList.remove('dragover');
+            });
+          });
+          dropzone.addEventListener('drop', (e) => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+              addFiles(e.dataTransfer.files, pane);
+            }
+          });
+        }
+      }
+
+      function mountStepPane(direction, immediate) {
+        stepContainer.innerHTML = '';
         const pane = document.createElement('div');
         pane.className = 'step-pane';
-        pane.innerHTML = getStepHtml(step);
-        if (startOffsetX !== 0 || startOpacity !== 1) {
-          pane.classList.add('is-animating');
-          pane.style.opacity = String(startOpacity);
-          pane.style.transform = `translate3d(${startOffsetX}px, 0, 0)`;
-        }
-        stepContainer.innerHTML = '';
+        pane.innerHTML = getStepHtml(state.step);
         stepContainer.appendChild(pane);
-        activePane = pane;
-        hydrateStep(pane, step);
-        return pane;
-      }
+        bindStepEvents(pane);
+        updateHeader();
 
-      function waitTransition(el, timeoutMs) {
-        return new Promise((resolve) => {
-          let settled = false;
-          const finish = () => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timer);
-            el.removeEventListener('transitionend', onEnd);
-            resolve();
-          };
-          const onEnd = (e) => {
-            if (e.target === el && (e.propertyName === 'opacity' || e.propertyName === 'transform')) {
-              finish();
-            }
-          };
-          const timer = setTimeout(finish, timeoutMs);
-          el.addEventListener('transitionend', onEnd);
+        const heading = pane.querySelector('.step-heading');
+        if (immediate || prefersReducedMotion) {
+          isTransitioning = false;
+          if (heading) heading.focus({ preventScroll: true });
+          return;
+        }
+
+        const startX = direction === 'prev' ? -18 : 18;
+        pane.classList.add('is-animating');
+        pane.style.opacity = '0';
+        pane.style.transform = `translate3d(${startX}px, 0, 0)`;
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            pane.classList.add('transition-enter');
+            pane.style.opacity = '1';
+            pane.style.transform = 'translate3d(0, 0, 0)';
+            setTimeout(() => {
+              pane.classList.remove('is-animating', 'transition-enter');
+              isTransitioning = false;
+              if (heading) heading.focus({ preventScroll: true });
+            }, 200);
+          });
         });
       }
 
-      async function renderStep(direction = 'next', immediate = false) {
-        const step = state.step;
-        updateHeaderProgress(step);
-
-        const reduceMotion = reducedMotionQuery.matches;
-        if (immediate || !activePane || reduceMotion) {
-          const pane = mountFreshPane(step, 0, 1);
-          if (!immediate) focusNewStep(pane, step);
-          isTransitioning = false;
+      function renderStep(direction = 'next', immediate = false) {
+        const existing = stepContainer.querySelector('.step-pane');
+        if (!existing || immediate || prefersReducedMotion) {
+          mountStepPane(direction, immediate);
+          window.scrollTo({ top: 0, behavior: 'auto' });
           return;
         }
 
         isTransitioning = true;
+        const exitX = direction === 'prev' ? 18 : -18;
+        existing.classList.add('is-animating', 'transition-exit');
+        existing.style.opacity = '0';
+        existing.style.transform = `translate3d(${exitX}px, 0, 0)`;
 
-        // 1. Sequential Exit (130ms, GPU-only translate3d + opacity)
-        const exitX = direction === 'prev' ? 16 : -16;
-        const exitingPane = activePane;
-        exitingPane.classList.add('is-animating', 'transition-exit');
-        void exitingPane.offsetWidth;
-        exitingPane.style.transform = `translate3d(${exitX}px, 0, 0)`;
-        exitingPane.style.opacity = '0';
-
-        await waitTransition(exitingPane, 150);
-
-        // 2. Swap DOM with single new pane placed at entry offset
-        const enterX = direction === 'prev' ? -16 : 16;
-        const enteringPane = mountFreshPane(step, enterX, 0);
-
-        // 3. Force layout & animate in (190ms)
-        void enteringPane.offsetWidth;
-        enteringPane.classList.add('transition-enter');
-        enteringPane.style.transform = 'translate3d(0, 0, 0)';
-        enteringPane.style.opacity = '1';
-
-        await waitTransition(enteringPane, 210);
-
-        enteringPane.classList.remove('is-animating', 'transition-enter');
-        enteringPane.style.transform = '';
-        enteringPane.style.opacity = '';
-        isTransitioning = false;
-        focusNewStep(enteringPane, step);
-      }
-
-      function focusNewStep(pane, step) {
-        if (!pane || !document.body.contains(pane)) return;
-        const firstInput = pane.querySelector('input[type="text"], input[type="url"], textarea');
-        if (firstInput && (step === 3 || step === 6 || step === 15)) {
-          firstInput.focus({ preventScroll: true });
-        } else {
-          const heading = pane.querySelector('.step-heading');
-          if (heading) heading.focus({ preventScroll: true });
-        }
-      }
-
-      function hydrateStep(pane, step) {
-        if (step === 8) {
-          renderCueRows(pane);
-        }
-        if (step === 16) {
-          renderMediaGrid(pane);
-          const dz = pane.querySelector('[data-role="dropzone"]');
-          const fi = pane.querySelector('[data-role="fileInput"]');
-          if (dz && fi) {
-            dz.addEventListener('dragover', e => {
-              e.preventDefault();
-              dz.classList.add('dragover');
-            });
-            dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-            dz.addEventListener('drop', e => {
-              e.preventDefault();
-              dz.classList.remove('dragover');
-              addFiles(e.dataTransfer.files, pane);
-            });
-            fi.addEventListener('change', e => {
-              addFiles(e.target.files, pane);
-              fi.value = '';
-            });
-          }
-        }
-        if (step === 15) {
-          renderWordStatus(pane, 'reason', state.wishReason);
-          renderWordStatus(pane, 'effect', state.wishEffect);
-        }
-      }
-
-      // =======================================================================
-      // CENTRAL EVENT DELEGATION (LOCKED DURING TRANSITIONS)
-      // =======================================================================
-      stepContainer.addEventListener('click', (e) => {
-        if (isTransitioning || !activePane || !activePane.contains(e.target)) return;
-
-        // 1. Primary / secondary actions
-        const actionEl = e.target.closest('[data-action]');
-        if (actionEl) {
-          const act = actionEl.dataset.action;
-          if (act === 'next') handleNext();
-          else if (act === 'prev') handlePrev();
-          else if (act === 'add-cue') {
-            syncCues(activePane);
-            state.cues.push({ time: '', desc: '' });
-            renderCueRows(activePane);
-          } else if (act === 'submit') handleSubmit(actionEl);
-          else if (act === 'copy') copySummary(actionEl);
-          else if (act === 'reset') resetForm();
-          return;
-        }
-
-        // 2. Multi-choice toggles
-        const choiceEl = e.target.closest('[data-choice-group]');
-        if (choiceEl) {
-          const group = choiceEl.dataset.choiceGroup;
-          const val = choiceEl.dataset.val;
-          if (state[group].has(val)) {
-            state[group].delete(val);
-            choiceEl.classList.remove('selected');
-            choiceEl.setAttribute('aria-pressed', 'false');
-          } else {
-            state[group].add(val);
-            choiceEl.classList.add('selected');
-            choiceEl.setAttribute('aria-pressed', 'true');
-          }
-          if (val === 'Andet') {
-            const wrap = activePane.querySelector(`[data-other-wrap="${group}"]`);
-            if (wrap) {
-              const open = state[group].has('Andet');
-              wrap.classList.toggle('open', open);
-              if (open) {
-                const inp = wrap.querySelector('input');
-                if (inp) inp.focus();
-              }
-            }
-          }
-          clearError(activePane);
-          return;
-        }
-
-        // 3. Branch single-choice buttons
-        const branchEl = e.target.closest('[data-branch]');
-        if (branchEl) {
-          const key = branchEl.dataset.branch;
-          const val = branchEl.dataset.val;
-          const stepAtClick = state.step;
-          state[key] = val;
-          activePane.querySelectorAll(`[data-branch="${key}"]`).forEach(btn => btn.classList.remove('selected'));
-          branchEl.classList.add('selected');
-          clearError(activePane);
-
-          setTimeout(() => {
-            if (!isTransitioning && state.step === stepAtClick) {
-              state.step = getNextStep(stepAtClick);
-              renderStep('next');
-            }
-          }, 120);
-          return;
-        }
-
-        // 4. 3x3 Stage grid cells
-        const zoneEl = e.target.closest('[data-zone]');
-        if (zoneEl) {
-          const z = zoneEl.dataset.zone;
-          if (state.stageZones.has(z)) {
-            state.stageZones.delete(z);
-            zoneEl.classList.remove('selected');
-            zoneEl.setAttribute('aria-pressed', 'false');
-          } else {
-            state.stageZones.add(z);
-            zoneEl.classList.add('selected');
-            zoneEl.setAttribute('aria-pressed', 'true');
-          }
-          return;
-        }
-
-        // 5. Remove music cue row
-        const rmCue = e.target.closest('[data-remove-cue]');
-        if (rmCue) {
-          syncCues(activePane);
-          const idx = Number(rmCue.dataset.removeCue);
-          if (state.cues.length > 1) state.cues.splice(idx, 1);
-          else state.cues[0] = { time: '', desc: '' };
-          renderCueRows(activePane);
-          return;
-        }
-
-        // 6. Dropzone trigger
-        const dz = e.target.closest('[data-role="dropzone"]');
-        if (dz) {
-          const fi = activePane.querySelector('[data-role="fileInput"]');
-          if (fi) fi.click();
-          return;
-        }
-
-        // 7. Remove uploaded media file
-        const rmFile = e.target.closest('[data-remove-file]');
-        if (rmFile) {
-          const id = rmFile.dataset.removeFile;
-          const idx = state.files.findIndex(f => f.id === id);
-          if (idx !== -1) {
-            URL.revokeObjectURL(state.files[idx].url);
-            state.files.splice(idx, 1);
-            renderMediaGrid(activePane);
-          }
-          return;
-        }
-      });
-
-      // Live word counter on Step 15
-      stepContainer.addEventListener('input', (e) => {
-        if (!activePane || !activePane.contains(e.target)) return;
-        const field = e.target.dataset.field;
-        if (field === 'wishReason') {
-          renderWordStatus(activePane, 'reason', e.target.value);
-          clearError(activePane);
-        } else if (field === 'wishEffect') {
-          renderWordStatus(activePane, 'effect', e.target.value);
-          clearError(activePane);
-        } else if (field) {
-          clearError(activePane);
-        }
-      });
-
-      // Full keyboard support: Enter advances on single-line inputs / intro / process
-      document.addEventListener('keydown', (e) => {
-        if (isTransitioning || e.key !== 'Enter') return;
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        if (tag === 'TEXTAREA' || tag === 'BUTTON') return;
-        if (state.step === 1 || state.step === 2 || state.step === 3) {
-          e.preventDefault();
-          handleNext();
-        }
-      });
-
-      // =======================================================================
-      // SAVE, VALIDATE & NAVIGATE
-      // =======================================================================
-      function saveInputs() {
-        if (!activePane) return;
-        activePane.querySelectorAll('[data-field]').forEach(el => {
-          state[el.dataset.field] = el.value.trim();
-        });
-        if (state.step === 8) syncCues(activePane);
-      }
-
-      function handlePrev() {
-        if (isTransitioning) return;
-        saveInputs();
-        state.step = getPrevStep(state.step);
-        renderStep('prev');
-      }
-
-      function handleNext() {
-        if (isTransitioning) return;
-        saveInputs();
-        const s = state.step;
-
-        if (s === 3) {
-          if (!state.danceName || !state.choreographers) {
-            showError(activePane, 'Udfyld venligst både navn på dans eller sang samt navn på koreografer for at gå videre.');
-            return;
-          }
-        } else if (s === 4) {
-          if (state.moods.size === 0) {
-            showError(activePane, 'Vælg venligst mindst én stemning, der beskriver jeres dans.');
-            return;
-          }
-        } else if (s === 5 && !state.hasSetting) {
-          showError(activePane, 'Vælg venligst om dansen har et konkret miljø eller en fortælling.');
-          return;
-        } else if (s === 7 && state.movements.size === 0) {
-          showError(activePane, 'Vælg venligst mindst én beskrivelse af bevægelserne og energien.');
-          return;
-        } else if (s === 10 && !state.hasFocus) {
-          showError(activePane, 'Vælg venligst om der er bestemte soloer eller positioner på scenen.');
-          return;
-        } else if (s === 12 && !state.hasProps) {
-          showError(activePane, 'Vælg venligst om I bruger rekvisitter eller særlige kostumer.');
-          return;
-        } else if (s === 14 && !state.hasSpecificWish) {
-          showError(activePane, 'Vælg venligst om I har et specifikt lysønske eller ej.');
-          return;
-        } else if (s === 15) {
-          const wishWords = countWords(state.specificWish);
-          const reasonWords = renderWordStatus(activePane, 'reason', state.wishReason, true);
-          const effectWords = renderWordStatus(activePane, 'effect', state.wishEffect, true);
-          if (wishWords < 1 || reasonWords < 7 || effectWords < 7) {
-            showError(activePane, 'Udfyld hvad ønsket er, og skriv mindst 7 ord i både begrundelsen og effekten for dansen og publikum.');
-            return;
-          }
-        }
-
-        state.step = getNextStep(s);
-        renderStep('next');
-      }
-
-      // =======================================================================
-      // CUES & FILES (WITH BASE64 FOR <= 4 MB)
-      // =======================================================================
-      function syncCues(pane) {
-        const rows = pane.querySelectorAll('.cue-row');
-        if (!rows.length) return;
-        state.cues = Array.from(rows).map(r => ({
-          time: r.querySelector('.cue-time').value.trim(),
-          desc: r.querySelector('.cue-desc').value.trim()
-        }));
-      }
-
-      function renderCueRows(pane) {
-        const list = pane.querySelector('[data-role="cueList"]');
-        if (!list) return;
-        list.innerHTML = state.cues.map((c, i) => `
-          <div class="cue-row">
-            <input class="input input-mono cue-time" type="text" aria-label="Tidskode eller del af sangen" placeholder="01:12 · Omkvæd" value="${esc(c.time)}" />
-            <input class="input cue-desc" type="text" aria-label="Hvad sker der i dansen" placeholder="Alle fryser på beatet" value="${esc(c.desc)}" />
-            <button type="button" class="icon-btn cue-remove" data-remove-cue="${i}" aria-label="Fjern markering">✕</button>
-          </div>
-        `).join('');
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          mountStepPane(direction, false);
+        }, 135);
       }
 
       function addFiles(fileList, pane) {
@@ -2023,16 +2518,15 @@
             size: file.size,
             mimeType: file.type,
             url: URL.createObjectURL(file),
-            base64: null
+            fileObj: file,
+            dataUrl: null
           };
           state.files.push(entry);
 
-          if (file.size <= MAX_BASE64_BYTES) {
+          if (!isFirebaseConfigured && file.size <= MAX_LOCAL_BASE64_BYTES) {
             const reader = new FileReader();
             reader.onload = () => {
-              const result = String(reader.result || '');
-              const commaIdx = result.indexOf(',');
-              entry.base64 = commaIdx !== -1 ? result.slice(commaIdx + 1) : result;
+              entry.dataUrl = String(reader.result || '');
             };
             reader.readAsDataURL(file);
           }
@@ -2056,14 +2550,14 @@
             <button type="button" class="media-remove" data-remove-file="${f.id}" aria-label="Fjern ${esc(f.name)}">✕</button>
             <div class="media-meta">
               <div class="media-name" title="${esc(f.name)}">${esc(f.name)}</div>
-              <div class="media-size">${formatSizeMB(f.size)}${f.size > MAX_BASE64_BYTES ? ' · over 4 MB' : ''}</div>
+              <div class="media-size">${formatSizeMB(f.size)}</div>
             </div>
           </div>
         `).join('');
       }
 
       // =======================================================================
-      // SUBMISSION, GOOGLE SHEETS PAYLOAD & RECEIPT
+      // SUBMISSION, FIREBASE (FIRESTORE + STORAGE) & LOCAL FALLBACK
       // =======================================================================
       function setToList(set, otherVal) {
         const arr = Array.from(set).filter(v => v !== 'Andet');
@@ -2071,18 +2565,10 @@
         return arr;
       }
 
-      function buildPayload() {
+      function buildPayload(uploadedMedia = []) {
         const musicCues = state.cues
           .filter(c => c.time || c.desc)
           .map(c => `${c.time || 'Tid ikke angivet'}: ${c.desc || '-'}`);
-
-        const uploadableFiles = state.files
-          .filter(f => f.base64)
-          .map(f => ({
-            name: f.name,
-            mimeType: f.mimeType,
-            base64: f.base64
-          }));
 
         return {
           danceName: state.danceName,
@@ -2108,137 +2594,140 @@
           wishReason: state.hasSpecificWish === 'Ja' ? state.wishReason : '',
           wishEffect: state.hasSpecificWish === 'Ja' ? state.wishEffect : '',
           mediaLink: state.mediaLink,
-          files: uploadableFiles,
-          otherNotes: state.otherNotes
+          uploadedFiles: uploadedMedia,
+          otherNotes: state.otherNotes,
+          submittedAtIso: new Date().toISOString()
         };
       }
 
-      async function handleSubmit(btn) {
-        if (isTransitioning) return;
-        saveInputs();
-        btn.disabled = true;
-        btn.textContent = 'Sender...';
-
-        const payload = buildPayload();
-        if (WEBHOOK_URL && WEBHOOK_URL.trim() !== '') {
-          try {
-            await fetch(WEBHOOK_URL.trim(), {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload)
-            });
-          } catch (err) {
-            console.error('Webhook-fejl:', err);
-          }
+      function buildSummaryEntries() {
+        const payload = buildPayload(state.files.map(f => ({ name: f.name })));
+        const entries = [
+          ['Dans / sang', payload.danceName],
+          ['Koreografer', `${payload.choreographers} (${payload.dancerCount} dansere)`],
+          ['Stemning', [payload.moods.join(', '), payload.moodDetails].filter(Boolean).join('\n')]
+        ];
+        if (payload.hasSetting === 'Ja') {
+          entries.push(['Miljø / fortælling', [payload.settingDesc, payload.moodboardLink ? `Moodboard: ${payload.moodboardLink}` : ''].filter(Boolean).join('\n')]);
         }
-
-        state.step = 18;
-        renderStep('next');
+        entries.push(['Bevægelser & energi', payload.movements.join(', ')]);
+        if (payload.musicCues.length) entries.push(['Musikmarkeringer', payload.musicCues.join('\n')]);
+        if (payload.references) entries.push(['Referencer', payload.references]);
+        if (payload.hasFocus === 'Ja') {
+          entries.push(['Scenefokus', [
+            payload.stageZones.length ? `Zoner: ${payload.stageZones.join(', ')}` : '',
+            payload.stageUsage.length ? `Placering: ${payload.stageUsage.join(', ')}` : '',
+            payload.soloDetails
+          ].filter(Boolean).join('\n')]);
+        }
+        if (payload.hasProps === 'Ja') {
+          entries.push(['Rekvisitter & kostumer', [payload.propsList.join(', '), payload.propsDetails].filter(Boolean).join('\n')]);
+        }
+        if (payload.hasSpecificWish === 'Ja') {
+          entries.push(['Specifikt lysønske', `Ønske: ${payload.specificWish}\nBegrundelse: ${payload.wishReason}\nEffekt: ${payload.wishEffect}`]);
+        }
+        if (payload.uploadedFiles.length || payload.mediaLink) {
+          entries.push(['Medier', [
+            payload.uploadedFiles.length ? `Filer: ${payload.uploadedFiles.map(f => f.name).join(', ')}` : '',
+            payload.mediaLink ? `Link: ${payload.mediaLink}` : ''
+          ].filter(Boolean).join('\n')]);
+        }
+        if (payload.otherNotes) entries.push(['Øvrige bemærkninger', payload.otherNotes]);
+        return entries;
       }
 
-      function getSummaryEntries(p) {
-        const fileNames = state.files.map(f => `${f.name} (${formatSizeMB(f.size)})`);
-        return [
-          ['Dans eller sang', p.danceName],
-          ['Koreografer', p.choreographers],
-          ['Ca. antal dansere', p.dancerCount],
-          ['Stemning', p.moods.join(', ')],
-          p.moodDetails ? ['Uddybning af stemning', p.moodDetails] : null,
-          ['Miljø eller fortælling', p.hasSetting],
-          p.settingDesc ? ['Beskrivelse af miljø eller fortælling', p.settingDesc] : null,
-          p.moodboardLink ? ['Moodboard', p.moodboardLink] : null,
-          ['Bevægelser og energi', p.movements.join(', ')],
-          p.musicCues.length ? ['Musikmarkeringer', p.musicCues.join('\n')] : null,
-          p.references ? ['Referencer', p.references] : null,
-          ['Fokus på scenen', p.hasFocus],
-          p.stageZones.length ? ['Markerede scenezoner', p.stageZones.join(', ')] : null,
-          p.stageUsage.length ? ['Generel brug af scenen', p.stageUsage.join(', ')] : null,
-          p.soloDetails ? ['Soloer og positioner', p.soloDetails] : null,
-          ['Rekvisitter og kostumer', p.hasProps],
-          p.propsList.length ? ['Detaljer om kostumer og rekvisitter', p.propsList.join(', ')] : null,
-          p.propsDetails ? ['Bemærkning om rekvisitter', p.propsDetails] : null,
-          ['Specifikt lysønske', p.hasSpecificWish],
-          p.specificWish ? ['Ønske', p.specificWish] : null,
-          p.wishReason ? ['Begrundelse', p.wishReason] : null,
-          p.wishEffect ? ['Effekt for dansen og publikum', p.wishEffect] : null,
-          fileNames.length ? ['Uploadede filer', fileNames.join('\n')] : null,
-          p.mediaLink ? ['Link til større filer', p.mediaLink] : null,
-          p.otherNotes ? ['Øvrige bemærkninger', p.otherNotes] : null
-        ].filter(Boolean);
-      }
-
-      function buildReceiptHtml() {
-        const p = buildPayload();
-        const entries = getSummaryEntries(p);
-        const rowsHtml = entries.map(([k, v]) => `
+      function buildSummaryHtml() {
+        return buildSummaryEntries().map(([k, v]) => `
           <div class="summary-row">
             <div class="summary-key">${esc(k)}</div>
-            <div class="summary-val">${esc(v)}</div>
+            <div class="summary-val">${esc(v || '—')}</div>
           </div>
         `).join('');
-
-        return `
-          <div class="kicker-row">${MOTIFS.done}<span class="kicker-label">Kvittering</span></div>
-          <h1 class="step-heading" tabindex="-1">Lysplan modtaget</h1>
-          <p class="step-lead">Tak for jeres input til ${esc(p.danceName)}. Nedenfor kan I se opsummeringen af det, I har udfyldt.</p>
-          <div class="summary-list">${rowsHtml}</div>
-          <div class="receipt-actions">
-            <button type="button" class="btn btn-primary" data-action="copy">Kopiér opsummering</button>
-            <button type="button" class="btn btn-secondary" data-action="reset">Udfyld for en ny dans</button>
-          </div>
-        `;
       }
 
-      function copySummary(btn) {
-        const p = buildPayload();
-        const entries = getSummaryEntries(p);
-        const plain = `LYSPLAN — SAG-SHOW 2027\n-----------------------\n` +
-          entries.map(([k, v]) => `${k}:\n${v}`).join('\n\n');
-
+      function copySummaryToClipboard(btn) {
+        const text = buildSummaryEntries().map(([k, v]) => `${k}:\n${v}`).join('\n\n');
         const ta = document.createElement('textarea');
-        ta.value = plain;
+        ta.value = text;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         try {
           document.execCommand('copy');
-          btn.textContent = 'Kopieret til udklipsholder';
-          setTimeout(() => { btn.textContent = 'Kopiér opsummering'; }, 2200);
+          const orig = btn.textContent;
+          btn.textContent = 'Kopieret ✓';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
         } catch (err) {
-          console.error(err);
+          console.error('Kunne ikke kopiere:', err);
         }
         document.body.removeChild(ta);
       }
 
-      function resetForm() {
-        if (isTransitioning) return;
-        state.files.forEach(f => URL.revokeObjectURL(f.url));
-        Object.assign(state, {
-          step: 1,
-          danceName: '', choreographers: '', dancerCount: '',
-          moodOther: '', moodDetails: '', hasSetting: null,
-          settingDesc: '', moodboardLink: '', movementOther: '',
-          cues: [{ time: '', desc: '' }], references: '',
-          hasFocus: null, soloDetails: '', hasProps: null,
-          propsOther: '', propsDetails: '', hasSpecificWish: null,
-          specificWish: '', wishReason: '', wishEffect: '',
-          mediaLink: '', files: [], otherNotes: ''
+      async function saveSubmissionToBackend() {
+        const timestamp = Date.now();
+        const safeDance = (state.danceName || 'dans')
+          .toLowerCase()
+          .replace(/[^a-z0-9æøå_-]+/gi, '_')
+          .slice(0, 40);
+
+        if (db && storage) {
+          const uploadedMedia = [];
+          for (const f of state.files) {
+            if (!f.fileObj) continue;
+            const safeFile = f.name.replace(/[^a-z0-9._-]+/gi, '_');
+            const storagePath = `uploads/${safeDance}_${timestamp}/${safeFile}`;
+            const fileRef = ref(storage, storagePath);
+            await uploadBytes(fileRef, f.fileObj);
+            const downloadUrl = await getDownloadURL(fileRef);
+            uploadedMedia.push({
+              name: f.name,
+              mimeType: f.mimeType,
+              size: f.size,
+              url: downloadUrl
+            });
+          }
+
+          const payload = buildPayload(uploadedMedia);
+          await addDoc(collection(db, FIRESTORE_COLLECTION), {
+            ...payload,
+            createdAt: serverTimestamp()
+          });
+          return payload;
+        }
+
+        // Graceful local fallback (Lokal demo-tilstand)
+        const localMedia = state.files.map(f => ({
+          name: f.name,
+          mimeType: f.mimeType,
+          size: f.size,
+          url: f.dataUrl || f.url
+        }));
+        const payload = buildPayload(localMedia);
+        const existing = readLocalSubmissions();
+        existing.unshift({
+          id: `local_${timestamp}`,
+          ...payload
         });
-        state.moods.clear();
-        state.movements.clear();
-        state.stageZones.clear();
-        state.stageUsage.clear();
-        state.props.clear();
-        renderStep('prev');
+        writeLocalSubmissions(existing);
+        return payload;
       }
 
-      // =======================================================================
-      // THEME TOGGLE (STAGE INK / EDITORIAL PAPER)
-      // =======================================================================
-      const themeToggle = document.getElementById('themeToggle');
-      const themeIcon = document.getElementById('themeIcon');
+      async function handleSubmit(btn) {
+        if (isTransitioning) return;
+        saveInputs();
+        btn.disabled = true;
+        btn.textContent = state.files.length > 0 && db ? 'Uploader filer...' : 'Sender...';
+
+        try {
+          await saveSubmissionToBackend();
+        } catch (err) {
+          console.error('Fejl ved gemning:', err);
+        }
+
+        state.step = 18;
+        renderStep('next');
+      }
 
       themeToggle.addEventListener('click', () => {
         const current = document.documentElement.getAttribute('data-theme');
@@ -2249,9 +2738,431 @@
           : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
       });
 
+      // =======================================================================
+      // HIDDEN ADMIN LOGIN (Ctrl+Shift+L / Cmd+Shift+L OR 5x BRAND CLICK)
+      // =======================================================================
+      const pinModal = document.getElementById('pinModal');
+      const pinDialog = document.getElementById('pinDialog');
+      const pinInput = document.getElementById('pinInput');
+      const pinError = document.getElementById('pinError');
+      const pinCancelBtn = document.getElementById('pinCancelBtn');
+      const pinSubmitBtn = document.getElementById('pinSubmitBtn');
+      const brandTitleEl = document.querySelector('.brand-title');
+
+      const adminOverlay = document.getElementById('adminOverlay');
+      const adminCountBadge = document.getElementById('adminCountBadge');
+      const adminStatusBadge = document.getElementById('adminStatusBadge');
+      const adminSearch = document.getElementById('adminSearch');
+      const adminList = document.getElementById('adminList');
+      const adminDetail = document.getElementById('adminDetail');
+      const adminExportBtn = document.getElementById('adminExportBtn');
+      const adminRefreshBtn = document.getElementById('adminRefreshBtn');
+      const adminCloseBtn = document.getElementById('adminCloseBtn');
+
+      let adminSubmissions = [];
+      let selectedAdminId = null;
+      let pendingDeleteId = null;
+      let brandClicks = 0;
+      let brandClickTimer = null;
+
+      function openPinModal() {
+        pinInput.value = '';
+        pinError.textContent = '';
+        pinModal.classList.add('open');
+        setTimeout(() => pinInput.focus(), 40);
+      }
+
+      function closePinModal() {
+        pinModal.classList.remove('open');
+        pinInput.value = '';
+        pinError.textContent = '';
+      }
+
+      function verifyPin() {
+        if (pinInput.value.trim() === ADMIN_PIN) {
+          closePinModal();
+          openAdminDashboard();
+        } else {
+          pinError.textContent = 'Forkert adgangskode. Prøv igen.';
+          pinDialog.classList.remove('shake');
+          void pinDialog.offsetWidth;
+          pinDialog.classList.add('shake');
+          pinInput.value = '';
+          pinInput.focus();
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          if (adminOverlay.classList.contains('open')) return;
+          openPinModal();
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (pinModal.classList.contains('open')) closePinModal();
+        }
+      });
+
+      if (brandTitleEl) {
+        brandTitleEl.addEventListener('click', () => {
+          brandClicks += 1;
+          clearTimeout(brandClickTimer);
+          if (brandClicks >= 5) {
+            brandClicks = 0;
+            openPinModal();
+          } else {
+            brandClickTimer = setTimeout(() => { brandClicks = 0; }, 1400);
+          }
+        });
+      }
+
+      pinCancelBtn.addEventListener('click', closePinModal);
+      pinSubmitBtn.addEventListener('click', verifyPin);
+      pinModal.addEventListener('click', (e) => {
+        if (e.target === pinModal) closePinModal();
+      });
+      pinInput.addEventListener('input', () => {
+        pinError.textContent = '';
+        if (pinInput.value.length === 4) verifyPin();
+      });
+      pinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          verifyPin();
+        }
+      });
+
+      // =======================================================================
+      // ADMIN DASHBOARD LOGIC
+      // =======================================================================
+      function openAdminDashboard() {
+        adminStatusBadge.textContent = db ? 'Firebase tilsluttet' : 'Lokal demo-tilstand';
+        adminStatusBadge.className = `admin-badge ${db ? 'firebase' : 'local'}`;
+        adminOverlay.classList.add('open');
+        loadAdminSubmissions();
+      }
+
+      function closeAdminDashboard() {
+        adminOverlay.classList.remove('open');
+        pendingDeleteId = null;
+      }
+
+      async function loadAdminSubmissions() {
+        adminList.innerHTML = `<div class="admin-empty">Henter svar...</div>`;
+        try {
+          if (db) {
+            const snap = await getDocs(collection(db, FIRESTORE_COLLECTION));
+            const items = [];
+            snap.forEach(d => {
+              const data = d.data();
+              const ts = data.createdAt && typeof data.createdAt.toDate === 'function'
+                ? data.createdAt.toDate().toISOString()
+                : (data.submittedAtIso || '');
+              items.push({ id: d.id, ...data, submittedAtIso: ts });
+            });
+            items.sort((a, b) => String(b.submittedAtIso || '').localeCompare(String(a.submittedAtIso || '')));
+            adminSubmissions = items;
+          } else {
+            adminSubmissions = readLocalSubmissions();
+          }
+        } catch (err) {
+          console.error('Kunne ikke hente svar:', err);
+          adminSubmissions = readLocalSubmissions();
+        }
+
+        if (!adminSubmissions.some(s => s.id === selectedAdminId)) {
+          selectedAdminId = adminSubmissions.length ? adminSubmissions[0].id : null;
+        }
+        renderAdminList();
+        renderAdminDetail();
+      }
+
+      function formatDanishDate(iso) {
+        if (!iso) return 'Ukendt tidspunkt';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleString('da-DK', {
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      function getFilteredSubmissions() {
+        const q = adminSearch.value.trim().toLowerCase();
+        if (!q) return adminSubmissions;
+        return adminSubmissions.filter(s =>
+          String(s.danceName || '').toLowerCase().includes(q) ||
+          String(s.choreographers || '').toLowerCase().includes(q)
+        );
+      }
+
+      function renderAdminList() {
+        const filtered = getFilteredSubmissions();
+        adminCountBadge.textContent = `${adminSubmissions.length} ${adminSubmissions.length === 1 ? 'svar' : 'svar'}`;
+
+        if (filtered.length === 0) {
+          adminList.innerHTML = `<div class="admin-empty">Ingen indkomne svar endnu.</div>`;
+          return;
+        }
+
+        adminList.innerHTML = filtered.map(item => `
+          <button type="button" class="admin-list-item ${item.id === selectedAdminId ? 'active' : ''}" data-admin-id="${esc(item.id)}">
+            <p class="admin-item-name">${esc(item.danceName || 'Uden navn')}</p>
+            <p class="admin-item-meta">${esc(item.choreographers || 'Ukendt koreograf')}</p>
+            <div class="admin-item-date">${esc(formatDanishDate(item.submittedAtIso))}</div>
+          </button>
+        `).join('');
+      }
+
+      function renderAdminDetail() {
+        const item = adminSubmissions.find(s => s.id === selectedAdminId);
+        if (!item) {
+          adminDetail.innerHTML = `<div class="admin-empty">Vælg en dans i listen for at se detaljerne.</div>`;
+          return;
+        }
+
+        const zones = [
+          'Bag venstre', 'Bag midt', 'Bag højre',
+          'Midt venstre', 'Centrum', 'Midt højre',
+          'Foran venstre', 'Foran midt', 'Foran højre'
+        ];
+        const selectedZones = new Set(item.stageZones || []);
+        const stageMiniHtml = zones.map(z =>
+          `<div class="admin-stage-cell ${selectedZones.has(z) ? 'active' : ''}">${z}</div>`
+        ).join('');
+
+        const renderTags = (arr) => (arr && arr.length)
+          ? `<div class="admin-tag-row">${arr.map(t => `<span class="admin-tag">${esc(t)}</span>`).join('')}</div>`
+          : `<p class="admin-section-text">—</p>`;
+
+        const mediaFiles = item.uploadedFiles || [];
+        const mediaHtml = mediaFiles.length
+          ? `<div class="admin-media-grid">${mediaFiles.map(f => {
+              const isVid = String(f.mimeType || '').startsWith('video/');
+              return `
+                <div class="admin-media-card">
+                  ${isVid
+                    ? `<video src="${esc(f.url)}" controls playsinline></video>`
+                    : `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.name)}" /></a>`
+                  }
+                  <div class="admin-media-caption" title="${esc(f.name)}">${esc(f.name)}</div>
+                </div>
+              `;
+            }).join('')}</div>`
+          : '';
+
+        const isConfirmingDelete = pendingDeleteId === item.id;
+        const deleteControlHtml = isConfirmingDelete
+          ? `
+            <div class="admin-delete-bar">
+              <button type="button" class="btn btn-danger" data-admin-confirm-delete="${esc(item.id)}">Bekræft slet</button>
+              <button type="button" class="btn btn-secondary" data-admin-cancel-delete>Annuller</button>
+            </div>
+          `
+          : `<button type="button" class="btn btn-danger" data-admin-delete="${esc(item.id)}">Slet svar</button>`;
+
+        adminDetail.innerHTML = `
+          <div class="admin-detail-inner">
+            <div class="admin-detail-top">
+              <div>
+                <h3 class="admin-detail-heading">${esc(item.danceName || 'Uden navn')}</h3>
+                <p class="admin-item-meta">${esc(item.choreographers || '')} · ${esc(item.dancerCount || 'Ikke angivet')} dansere · ${esc(formatDanishDate(item.submittedAtIso))}</p>
+              </div>
+              ${deleteControlHtml}
+            </div>
+
+            <div class="admin-section">
+              <div class="admin-section-label">Stemning og følelse</div>
+              ${renderTags(item.moods)}
+              ${item.moodDetails ? `<p class="admin-section-text" style="margin-top:10px;">${esc(item.moodDetails)}</p>` : ''}
+            </div>
+
+            <div class="admin-section">
+              <div class="admin-section-label">Miljø og fortælling (${esc(item.hasSetting || '—')})</div>
+              <p class="admin-section-text">${esc(item.settingDesc || (item.hasSetting === 'Nej' ? 'Ren abstrakt stemning' : '—'))}</p>
+              ${item.moodboardLink ? `<p class="admin-section-text" style="margin-top:8px;">Moodboard: <a href="${esc(item.moodboardLink)}" target="_blank" rel="noopener" style="color:var(--accent);">${esc(item.moodboardLink)}</a></p>` : ''}
+            </div>
+
+            <div class="admin-section">
+              <div class="admin-section-label">Bevægelser og energi</div>
+              ${renderTags(item.movements)}
+            </div>
+
+            ${(item.musicCues && item.musicCues.length) ? `
+              <div class="admin-section">
+                <div class="admin-section-label">Musikmarkeringer</div>
+                <p class="admin-section-text">${esc(item.musicCues.join('\n'))}</p>
+              </div>
+            ` : ''}
+
+            ${item.references ? `
+              <div class="admin-section">
+                <div class="admin-section-label">Referencer</div>
+                <p class="admin-section-text">${esc(item.references)}</p>
+              </div>
+            ` : ''}
+
+            <div class="admin-section">
+              <div class="admin-section-label">Scenefokus (${esc(item.hasFocus || '—')})</div>
+              ${item.hasFocus === 'Ja' ? `
+                <div class="admin-stage-mini">${stageMiniHtml}</div>
+                ${(item.stageUsage && item.stageUsage.length) ? renderTags(item.stageUsage) : ''}
+                ${item.soloDetails ? `<p class="admin-section-text" style="margin-top:10px;">${esc(item.soloDetails)}</p>` : ''}
+              ` : `<p class="admin-section-text">Ingen specifikke soloer eller positioner angivet.</p>`}
+            </div>
+
+            <div class="admin-section">
+              <div class="admin-section-label">Rekvisitter og kostumer (${esc(item.hasProps || '—')})</div>
+              ${item.hasProps === 'Ja' ? `
+                ${renderTags(item.propsList)}
+                ${item.propsDetails ? `<p class="admin-section-text" style="margin-top:10px;">${esc(item.propsDetails)}</p>` : ''}
+              ` : `<p class="admin-section-text">Intet særligt angivet.</p>`}
+            </div>
+
+            <div class="admin-section">
+              <div class="admin-section-label">Specifikt lysønske (${esc(item.hasSpecificWish || '—')})</div>
+              ${item.hasSpecificWish === 'Ja' ? `
+                <p class="admin-section-text"><strong>Ønske:</strong> ${esc(item.specificWish || '—')}</p>
+                <p class="admin-section-text" style="margin-top:8px;"><strong>Begrundelse:</strong> ${esc(item.wishReason || '—')}</p>
+                <p class="admin-section-text" style="margin-top:8px;"><strong>Effekt for dansen og publikum:</strong> ${esc(item.wishEffect || '—')}</p>
+              ` : `<p class="admin-section-text">Ingen specifikke lysønsker — stoler på lysgruppen.</p>`}
+            </div>
+
+            ${(mediaFiles.length || item.mediaLink) ? `
+              <div class="admin-section">
+                <div class="admin-section-label">Billeder, videoer og links</div>
+                ${mediaHtml}
+                ${item.mediaLink ? `<p class="admin-section-text" style="margin-top:10px;">Eksternt link: <a href="${esc(item.mediaLink)}" target="_blank" rel="noopener" style="color:var(--accent);">${esc(item.mediaLink)}</a></p>` : ''}
+              </div>
+            ` : ''}
+
+            ${item.otherNotes ? `
+              <div class="admin-section">
+                <div class="admin-section-label">Øvrige bemærkninger</div>
+                <p class="admin-section-text">${esc(item.otherNotes)}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      async function deleteSubmission(id) {
+        try {
+          if (db && !String(id).startsWith('local_')) {
+            await deleteDoc(doc(db, FIRESTORE_COLLECTION, id));
+          } else {
+            const next = readLocalSubmissions().filter(s => s.id !== id);
+            writeLocalSubmissions(next);
+          }
+          adminSubmissions = adminSubmissions.filter(s => s.id !== id);
+          pendingDeleteId = null;
+          if (selectedAdminId === id) {
+            selectedAdminId = adminSubmissions.length ? adminSubmissions[0].id : null;
+          }
+          renderAdminList();
+          renderAdminDetail();
+        } catch (err) {
+          console.error('Fejl ved sletning:', err);
+        }
+      }
+
+      function exportSubmissionsCsv() {
+        const headers = [
+          'Tidspunkt', 'Dans / Sang', 'Koreografer', 'Antal dansere',
+          'Stemning', 'Uddybning af stemning', 'Miljø/Fortælling', 'Beskrivelse',
+          'Moodboard', 'Bevægelser', 'Musikmarkeringer', 'Referencer',
+          'Scenefokus', 'Scenezoner', 'Scenebrug', 'Soloer/Positioner',
+          'Rekvisitter/Kostumer', 'Rekvisit-typer', 'Rekvisit-detaljer',
+          'Specifikt ønske', 'Ønske', 'Begrundelse', 'Effekt for dans/publikum',
+          'Uploadede filer', 'Eksternt medielink', 'Andet'
+        ];
+
+        const csvEsc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+        const rows = adminSubmissions.map(s => [
+          s.submittedAtIso || '',
+          s.danceName || '',
+          s.choreographers || '',
+          s.dancerCount || '',
+          (s.moods || []).join(', '),
+          s.moodDetails || '',
+          s.hasSetting || '',
+          s.settingDesc || '',
+          s.moodboardLink || '',
+          (s.movements || []).join(', '),
+          (s.musicCues || []).join(' | '),
+          s.references || '',
+          s.hasFocus || '',
+          (s.stageZones || []).join(', '),
+          (s.stageUsage || []).join(', '),
+          s.soloDetails || '',
+          s.hasProps || '',
+          (s.propsList || []).join(', '),
+          s.propsDetails || '',
+          s.hasSpecificWish || '',
+          s.specificWish || '',
+          s.wishReason || '',
+          s.wishEffect || '',
+          (s.uploadedFiles || []).map(f => `${f.name}: ${f.url}`).join(' | '),
+          s.mediaLink || '',
+          s.otherNotes || ''
+        ].map(csvEsc).join(';'));
+
+        const csvContent = '\uFEFF' + headers.map(csvEsc).join(';') + '\n' + rows.join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SAG-Show_2027_Lysplan_Svar.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      adminList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-admin-id]');
+        if (!btn) return;
+        selectedAdminId = btn.dataset.adminId;
+        pendingDeleteId = null;
+        renderAdminList();
+        renderAdminDetail();
+      });
+
+      adminDetail.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-admin-delete]');
+        if (delBtn) {
+          pendingDeleteId = delBtn.dataset.adminDelete;
+          renderAdminDetail();
+          return;
+        }
+        const confirmBtn = e.target.closest('[data-admin-confirm-delete]');
+        if (confirmBtn) {
+          deleteSubmission(confirmBtn.dataset.adminConfirmDelete);
+          return;
+        }
+        if (e.target.closest('[data-admin-cancel-delete]')) {
+          pendingDeleteId = null;
+          renderAdminDetail();
+        }
+      });
+
+      adminSearch.addEventListener('input', renderAdminList);
+      adminRefreshBtn.addEventListener('click', loadAdminSubmissions);
+      adminExportBtn.addEventListener('click', exportSubmissionsCsv);
+      adminCloseBtn.addEventListener('click', closeAdminDashboard);
+
       // Start on Step 1
       renderStep('next', true);
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
